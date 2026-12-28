@@ -4,106 +4,206 @@
 Planway IT | Home
 {% endblock %}
 {% block stylesheet %}
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+#pw-hero{--bg:#fbf8ff;--panel:#efe7ff;--ink:#2e1a47;--soft:#66567d;--hot:#6c3ce0;--gold:#6c3ce0}
+#pw-hero *{box-sizing:border-box;margin:0}
+#pw-hero{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.6}
+#pw-hero .pw-wrap{max-width:1100px;margin:auto;padding:20px 22px 32px}
+#pw-hero .pw-btn{display:inline-block;background:var(--hot);color:var(--bg);font-weight:600;text-decoration:none;padding:12px 24px;border-radius:40px}
+#pw-hero .pw-slides{display:grid;margin-top:28px}
+#pw-hero .pw-slide{grid-area:1/1;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;opacity:0;visibility:hidden;transition:.6s}
+#pw-hero .pw-slide.pw-on{opacity:1;visibility:visible}
+#pw-hero h1{font:800 clamp(32px,5.5vw,60px)/1.08 'Bricolage Grotesque',sans-serif;margin-bottom:16px}
+#pw-hero p{color:var(--soft);max-width:46ch;margin-bottom:24px}
+#pw-hero .pw-art{position:relative;height:300px;background:var(--panel);border-radius:140px 24px 24px 24px;overflow:hidden}
+#pw-hero .pw-art i{position:absolute;display:block;border-radius:10px;background:var(--soft)}
+#pw-hero .pw-win{position:absolute;inset:50px 30px 30px;background:var(--ink);border-radius:14px}
+#pw-hero .pw-slide.pw-on .pw-build i{animation:rise .7s both}
+@keyframes rise{from{transform:translateY(30px);opacity:0}}
+#pw-hero pre{position:absolute;inset:50px 24px auto;font:14px/2.1 ui-monospace,monospace;color:var(--gold)}
+#pw-hero pre span{display:block;white-space:nowrap;overflow:hidden;width:0}
+#pw-hero .pw-slide.pw-on pre span{animation:type .8s steps(28) forwards}
+@keyframes type{to{width:100%}}
+#pw-hero .pw-env{position:absolute;left:calc(50% - 55px);top:110px;width:110px;height:76px;background:var(--hot);border-radius:10px;animation:bob 3s ease-in-out infinite}
+#pw-hero .pw-env:before{content:"";position:absolute;inset:0;background:var(--gold);clip-path:polygon(0 0,100% 0,50% 60%)}
+@keyframes bob{50%{transform:translateY(-16px) rotate(-5deg)}}
+#pw-hero .pw-mail{position:absolute;left:calc(50% - 16px);top:135px;width:32px;height:22px;background:var(--ink);border-radius:4px;animation:fly 2.4s ease-out infinite}
+@keyframes fly{from{transform:none;opacity:1}to{transform:translate(var(--x),var(--y)) scale(.6);opacity:0}}
+#pw-hero .pw-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+#pw-hero .pw-tabs button{background:none;border:0;color:var(--soft);font:600 14px 'DM Sans',sans-serif;text-align:left;cursor:pointer;padding:0}
+#pw-hero .pw-tabs b{display:block;height:4px;background:var(--panel);border-radius:4px;margin-bottom:8px;overflow:hidden}
+#pw-hero .pw-tabs .pw-on{color:var(--ink)}
+#pw-hero .pw-tabs .pw-on b:after{content:"";display:block;height:100%;background:var(--hot);animation:bar 6s linear forwards}
+@keyframes bar{from{width:0}to{width:100%}}
+@media(max-width:700px){
+#pw-hero .pw-slide{grid-template-columns:1fr;gap:24px;align-content:start}
+#pw-hero .pw-art{height:240px}
+}
+@media(prefers-reduced-motion:reduce){
+#pw-hero *{animation:none!important;transition:none!important}
+#pw-hero pre span{width:100%}
+#pw-hero .pw-mail{display:none}
+}
+#pw-hero .pw-wrap{max-width:1200px;padding-top:24px}
+#pw-hero .pw-slides{margin-top:52px}
+#pw-hero .pw-slide{gap:64px}
+#pw-hero h1{font-size:clamp(32px,4.6vw,56px)}
+#pw-hero .pw-ghost{display:inline-block;color:var(--ink);text-decoration:none;font-weight:600;padding:11px 22px;margin-left:10px;border:1px solid var(--soft);border-radius:40px}
+#pw-hero .pw-facts{display:flex;gap:36px;margin-top:30px;color:var(--soft);font-size:14px}
+#pw-hero .pw-facts b{display:block;color:var(--gold);font:800 28px 'Bricolage Grotesque',sans-serif}
+#pw-hero .pw-art{height:400px;border:1px solid rgba(255,255,255,.12)}
+#pw-hero .pw-win{inset:56px 36px 36px}
+#pw-hero .pw-win i:nth-child(2){height:150px!important}
+#pw-hero .pw-win i:nth-child(n+3){top:216px!important;height:72px!important}
+#pw-hero pre{top:100px;left:40px;font-size:17px;line-height:2.4}
+#pw-hero .pw-env{top:160px}
+#pw-hero .pw-mail{top:185px}
+#pw-hero .pw-tabs{margin-top:48px}
+@media(max-width:800px){
+#pw-hero .pw-art{height:300px}
+#pw-hero .pw-win i:nth-child(2){height:80px!important}
+#pw-hero .pw-win i:nth-child(n+3){top:142px!important;height:44px!important}
+#pw-hero .pw-env{top:110px}
+#pw-hero .pw-mail{top:135px}
+#pw-hero pre{top:50px;left:20px;font-size:14px}
+}
+#pw-hero .pw-btn{color:#fff}
+#pw-hero .pw-ghost{border-color:#cbbbee}
+#pw-hero .pw-art{border:0}
+#pw-hero .pw-win{background:#fff;box-shadow:0 18px 40px rgba(76,40,140,.14)}
+#pw-hero .pw-win i{background:#e4d8fb!important}
+#pw-hero .pw-win i:nth-child(1){background:var(--ink)!important}
+#pw-hero .pw-win i:nth-child(2){background:#ff8a7a!important}
+#pw-hero .pw-env{background:#ff8a7a}
+#pw-hero .pw-env:before{background:#ffc2b8}
+#pw-hero .pw-mail{background:var(--hot)}
+#pw-hero .pw-tabs b{background:#e4d8fb}
+#pw-hero .pw-win{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+#pw-hero .pw-art .pw-chip{position:absolute;background:#fff;color:var(--hot);font-weight:600;font-size:13px;padding:8px 14px;border-radius:30px;box-shadow:0 8px 20px rgba(76,40,140,.18);animation:float 3.5s ease-in-out infinite;right:14px;top:14px}
+#pw-hero .pw-art .pw-chip+.pw-chip{right:auto;left:14px;top:auto;bottom:14px;animation-delay:1.2s}
+#pw-hero .pw-slide.pw-on h1,#pw-hero .pw-slide.pw-on p{animation:rise .7s both}
+#pw-hero .pw-slide.pw-on p{animation-delay:.15s}
+@media(prefers-reduced-motion:reduce){
+#pw-hero *{animation:none!important}
+}
+#pw-hero .pw-art .pw-box{display:block}
+#pw-hero .pw-door{transform-origin:150px 260px;animation:door 4s ease-in-out infinite}
+@keyframes door{0%,8%,92%,100%{transform:none}22%,78%{transform:scaleY(-.28)}}
+#pw-hero .pw-flag{transform-origin:286px 205px;animation:flag 4s ease-in-out infinite}
+@keyframes flag{0%,100%{transform:rotate(90deg)}20%,85%{transform:none}}
+#pw-hero .pw-ltr{opacity:0;transform-box:fill-box;transform-origin:center;animation:out 4s ease-out infinite backwards}
+@keyframes out{0%,18%{opacity:0;transform:scale(.4)}28%{opacity:1;transform:translate(0,-10px)}68%{opacity:1;transform:translate(var(--x),var(--y)) rotate(-8deg)}80%,100%{opacity:0;transform:translate(var(--x),var(--y))}}
+#pw-hero .pw-slide.pw-on .pw-build i{animation:drop 6s ease-out infinite both}
+#pw-hero .pw-slide.pw-on .pw-build i:nth-child(2){animation-name:drop,paint;animation-duration:6s;animation-delay:.6s}
+#pw-hero .pw-slide.pw-on .pw-build i:nth-child(3){animation-delay:1.3s}
+#pw-hero .pw-slide.pw-on .pw-build i:nth-child(4){animation-delay:1.5s}
+#pw-hero .pw-slide.pw-on .pw-build i:nth-child(5){animation-delay:1.7s}
+@keyframes drop{0%{opacity:0;transform:translateY(-30px) scale(.9)}10%,75%{opacity:1;transform:none}90%,100%{opacity:0}}
+@keyframes paint{0%,40%{filter:none}48%,68%{filter:hue-rotate(250deg)}76%,100%{filter:none}}
+#pw-hero .pw-cur{position:absolute;left:0;top:0;animation:cur 6s ease-in-out infinite}
+@keyframes cur{0%{transform:translate(60px,330px)}10%{transform:translate(160px,90px)}22%{transform:translate(260px,170px)}36%{transform:translate(200px,280px)}48%{transform:translate(380px,160px) scale(.8)}100%{transform:translate(60px,330px)}}
+#pw-hero .pw-phone{position:absolute;right:18px;bottom:-4px;width:92px;height:170px;background:#fff;border:6px solid #2e1a47;border-radius:18px;padding:12px 8px;animation:phone 6s ease-out infinite both}
+#pw-hero .pw-phone u{display:block;height:34px;background:#e4d8fb;border-radius:6px;margin-bottom:8px}
+#pw-hero .pw-phone u:first-child{background:#ff8a7a;height:50px}
+@keyframes phone{0%,45%{opacity:0;transform:translateY(120px)}58%,88%{opacity:1;transform:none}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+#pw-hero .pw-cur{display:none}
+#pw-hero .pw-phone,#pw-hero .pw-slide.pw-on .pw-build i{animation:none!important}
+}
+#pw-hero .pw-art .pw-chip{z-index:2}
+#pw-hero .pw-ed{position:absolute;inset:60px 28px 40px;background:#2e1a47;border-radius:14px;padding:16px 20px;color:#e9ddff;box-shadow:0 18px 40px rgba(76,40,140,.22)}
+#pw-hero .pw-dots{color:#b9a3ee;font-size:13px;margin-bottom:12px}
+#pw-hero .pw-ed code{display:block;white-space:pre;overflow:hidden;width:0;font:15px/2.1 ui-monospace,monospace}
+#pw-hero .pw-ed code:nth-of-type(1){color:#ffb0a3}
+#pw-hero .pw-ed code:nth-of-type(5){color:#ffd27a}
+#pw-hero .pw-slide.pw-on .pw-ed code{animation:c1 6s steps(30) infinite both}
+#pw-hero .pw-slide.pw-on .pw-ed code:nth-of-type(2){animation-name:c2}
+#pw-hero .pw-slide.pw-on .pw-ed code:nth-of-type(3){animation-name:c3}
+#pw-hero .pw-slide.pw-on .pw-ed code:nth-of-type(4){animation-name:c4}
+#pw-hero .pw-slide.pw-on .pw-ed code:nth-of-type(5){animation-name:c5}
+@keyframes c1{0%,0%{width:0}11%,94%{width:100%}100%{width:0}}
+@keyframes c2{0%,11%{width:0}22%,94%{width:100%}100%{width:0}}
+@keyframes c3{0%,22%{width:0}33%,94%{width:100%}100%{width:0}}
+@keyframes c4{0%,33%{width:0}44%,94%{width:100%}100%{width:0}}
+@keyframes c5{0%,44%{width:0}55%,94%{width:100%}100%{width:0}}
+#pw-hero .pw-bar2{position:absolute;left:20px;right:20px;bottom:18px;height:6px;background:#4b3370;border-radius:6px;overflow:hidden}
+#pw-hero .pw-bar2 s{display:block;height:100%;width:0;background:#ff8a7a}
+#pw-hero .pw-slide.pw-on .pw-bar2 s{animation:load 6s linear infinite}
+@keyframes load{0%,55%{width:0}75%,94%{width:100%}100%{width:0}}
+#pw-hero .pw-live{position:absolute;left:50%;bottom:18px;translate:-50% 0;white-space:nowrap;background:#fff;color:#6c3ce0;font-weight:600;padding:10px 18px;border-radius:30px;box-shadow:0 8px 20px rgba(76,40,140,.25);z-index:3;opacity:0}
+#pw-hero .pw-slide.pw-on .pw-live{animation:live 6s ease-out infinite}
+@keyframes live{0%,74%{opacity:0;transform:translateY(20px) scale(.8)}80%,94%{opacity:1;transform:none}100%{opacity:0}}
+#pw-hero .pw-art .pw-chip+.pw-chip:has(~.pw-ed){display:none}
+@media(max-width:800px){
+#pw-hero .pw-ed{inset:50px 14px 30px}
+#pw-hero .pw-ed code{font-size:12px;line-height:1.9}
+}
+@media(prefers-reduced-motion:reduce){
+#pw-hero .pw-ed code{width:100%}
+#pw-hero .pw-live{opacity:1}
+}
+#pw-hero .pw-app{position:absolute;inset:92px 14px 20px 70px;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 20px 45px rgba(46,26,71,.3);z-index:2;opacity:0;display:flex;flex-direction:column;gap:12px}
+#pw-hero .pw-slide.pw-on .pw-app{animation:app 6s ease-out infinite both}
+@keyframes app{0%,60%{opacity:0;transform:translateX(60px) scale(.92)}68%,95%{opacity:1;transform:none}100%{opacity:0}}
+#pw-hero .pw-url{font-size:12px;color:var(--soft);background:var(--panel);border-radius:20px;padding:3px 12px}
+#pw-hero .pw-stats{display:flex;gap:10px}
+#pw-hero .pw-stats span{flex:1;background:var(--panel);color:var(--ink);font-weight:600;font-size:13px;border-radius:10px;padding:10px;text-align:center}
+#pw-hero .pw-chart{flex:1;display:flex;align-items:flex-end;gap:12px;min-height:0;padding-bottom:28px}
+#pw-hero .pw-chart s{flex:1;background:var(--hot);border-radius:6px 6px 0 0;transform-origin:bottom}
+#pw-hero .pw-chart s:last-child{background:#ff8a7a}
+#pw-hero .pw-slide.pw-on .pw-chart s{animation:grow 6s ease-out infinite both}
+@keyframes grow{0%,66%{transform:scaleY(0)}80%,100%{transform:none}}
+@media(max-width:800px){
+#pw-hero .pw-app{inset:60px 10px 14px 30px}
+#pw-hero .pw-stats span{font-size:11px;padding:6px 2px}
+}
+@media(prefers-reduced-motion:reduce){
+#pw-hero .pw-app{display:none}
+}
+#pw-hero .pw-front,#pw-hero .pw-back{transform-origin:200px 190px}
+#pw-hero .pw-front{animation:front 5s ease-in-out infinite}
+@keyframes front{0%,10%{transform:none}18%,82%{transform:scaleY(0)}90%,100%{transform:none}}
+#pw-hero .pw-back{animation:back 5s ease-in-out infinite}
+@keyframes back{0%,18%{transform:scaleY(0)}28%,76%{transform:none}82%,100%{transform:scaleY(0)}}
+#pw-hero .pw-letter{animation:letter 5s ease-in-out infinite}
+@keyframes letter{0%,26%{transform:none}45%,70%{transform:translateY(-115px)}80%,100%{transform:none}}
+#pw-hero .pw-fly{opacity:0;transform-box:fill-box;transform-origin:center;animation:fly2 5s ease-out infinite backwards}
+@keyframes fly2{0%,42%{opacity:0;transform:scale(.4)}48%{opacity:1}68%{opacity:1;transform:translate(var(--x),var(--y)) rotate(-10deg)}76%,100%{opacity:0;transform:translate(var(--x),var(--y))}}
+@media(prefers-reduced-motion:reduce){
+#pw-hero .pw-back,#pw-hero .pw-fly{display:none}
+}
+#pw-hero{padding:110px 0 24px;overflow:hidden}
+#pw-hero h1{color:var(--ink)}
+
+</style>
 {% endblock %}
 {% block header %}
 {% endblock %}
 {% block content %}
-    <section id="hero" class="hero section">
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <div class="row align-items-center">
-          <div class="col-lg-6">
-            <div class="hero-content" data-aos="fade-up" data-aos-delay="200">
-              <div class="company-badge mb-4">
-                <i class="bi bi-gear-fill me-2"></i>
-                Working for your success
-              </div>
 
-              <h1 class="mb-4" style="font-weight: 900;">Building Products The AI-Native Way<br><span class="accent-text h4">Experience the Excellence!</span></h1>
 
-              <p class="mb-4 mb-md-5 text-justify" style="text-align: justify;">
-                Whether you are launching a new AI product or upgrading an existing one, our AI-native product engineering delivers outcomes 50% faster.Embracing new ideas with decades of experience! Get rid of internet headache. We deal with it with ease! We are passionate about your online success!
-              </p>
 
-              <div class="hero-buttons">
-                <a href="#about" class="btn btn-primary me-0 me-sm-2 mx-1">Get Started</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-6">
-            <div class="hero-image" data-aos="zoom-out" data-aos-delay="300">
-              <img src="{% static 'assets/img/illustration-1.webp' %}" alt="Hero Image" class="img-fluid">
-<!--              <img src="{% static 'assets/img/pngtree-web-development-illustration-modern-png-image_4461019.png' %}" alt="Hero Image" class="img-fluid">-->
-
-              <div class="customers-badge">
-                <div class="customer-avatars">
-                  <img src="{% static 'assets/img/client/customer/1.jpg' %}" alt="Customer 1" class="avatar">
-                  <img src="{% static 'assets/img/client/customer/images.png' %}" alt="Customer 2" class="avatar">
-                  <img src="{% static 'assets/img/client/customer/images (1).png' %}" alt="Customer 3" class="avatar">
-                  <span class="avatar more">12+</span>
-                </div>
-                <p class="mb-0 mt-2">Since you mentioned having worked with 12+ customers, you are likely looking for a professional "hook" for a LinkedIn profile, a resume summary</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="row stats-row gy-4 mt-5" data-aos="fade-up" data-aos-delay="500">
-          <div class="col-lg-3 col-md-6">
-            <div class="stat-item">
-
-              <div class="stat-icon">
-                  <img src="{% static 'assets/img/service/web.webp' %}" class="img-fluid" style="height:80%;" alt="">
-<!--                <i class="bi bi-trophy"></i>-->
-
-              </div>
-                <br>
-              <div class="stat-content">
-                <h6>Web Development</h6>
-                  <p>Custom Web Development Services.</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-6">
-            <div class="stat-item">
-              <div class="stat-icon">
-<!--                <i class="bi bi-briefcase"></i>-->
-                  <img src="{% static 'assets/img/service/mobile.png' %}" style="height:100%;" class="img-fluid" alt="">
-              </div>
-              <div class="stat-content">
-                <h6>App Development</h6>
-                  <p>Developed Your Mobile Apps With flutter.</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-6">
-            <div class="stat-item">
-              <div class="stat-icon">
-<!--                <i class="bi bi-graph-up"></i>-->
-                  <img src="{% static 'assets/img/service/email.webp' %}" class="img-fluid" alt="">
-              </div>
-              <div class="stat-content">
-                <h6>Email Marketing</h6>
-                  <p>Get Your Targeted Audience.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6">
-            <div class="stat-item">
-              <div class="stat-icon">
-<!--                <i class="bi bi-award"></i>-->
-                  <img src="{% static 'assets/img/image/planwaypic/artifical-inteligence.png' %}" style="height:80%;" class="img-fluid" alt="">
-              </div>
-              <div class="stat-content">
-                <h6>AI Integration</h6>
-                 <p>Integration AI With Your Project.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </section>
+    <div id="pw-hero">
+<div class="pw-wrap">
+<div class="pw-slides">
+<div class="pw-slide pw-on">
+<div><h1>Websites that make your business look its best</h1><p>Planway IT designs clear, mobile-friendly websites built around your brand and your customers.</p><a class="pw-btn" href="{% url 'contact' %}">Start your website</a><a class="pw-ghost" href="{% url 'case_study' %}">See our work</a><div class="pw-facts"><div><b>5+</b>years in business service</div><div><b>12+</b>customers</div></div></div>
+<div class="pw-art"><span class="pw-chip">Mobile friendly</span><span class="pw-chip">Your brand</span><div class="pw-win pw-build"><i style="left:16px;top:16px;width:45%;height:18px;background:var(--panel)"></i><i style="left:16px;right:16px;top:46px;height:90px;background:var(--hot);animation-delay:.2s"></i><i style="left:16px;width:27%;top:150px;height:50px;animation-delay:.4s"></i><i style="left:36%;width:27%;top:150px;height:50px;animation-delay:.55s"></i><i style="right:16px;width:27%;top:150px;height:50px;animation-delay:.7s"></i></div><span class="pw-phone"><u></u><u></u><u></u></span><svg class="pw-cur" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 10-7 1.5-3.5 7z" fill="#2e1a47" stroke="#fff" stroke-width="1.5"/></svg></div>
+</div>
+<div class="pw-slide">
+<div><h1>Web applications built with Python and Django</h1><p>From company sites to custom dashboards, we build and deploy software that fits the way you work.</p><a class="pw-btn" href="{% url 'contact' %}">Discuss your project</a><a class="pw-ghost" href="{% url 'case_study' %}">See our work</a><div class="pw-facts"><div><b>5+</b>years in business service</div><div><b>12+</b>customers</div></div></div>
+<div class="pw-art"><span class="pw-chip">Python + Django</span><span class="pw-chip">Deployed</span><div class="pw-ed"><div class="pw-dots">models.py</div><code style="--d:0">class Project(models.Model):</code><code style="--d:1">    name = "Your business"</code><code style="--d:2">    secure = True</code><code style="--d:3">    def launch(self):</code><code style="--d:4">        return "Live"</code><div class="pw-bar2"><s></s></div></div><div class="pw-app"><div class="pw-url">● ● ●&nbsp; yourbusiness.com/dashboard</div><div class="pw-stats"><span>Orders</span><span>Customers</span><span>Reports</span></div><div class="pw-chart"><s style="height:35%;animation-delay:0.0s"></s><s style="height:55%;animation-delay:0.1s"></s><s style="height:45%;animation-delay:0.2s"></s><s style="height:70%;animation-delay:0.30000000000000004s"></s><s style="height:60%;animation-delay:0.4s"></s><s style="height:95%;animation-delay:0.5s"></s></div></div><div class="pw-live">✓ Deployed: your site is live</div></div>
+</div>
+<div class="pw-slide">
+<div><h1>Email campaigns that bring customers back</h1><p>We plan, design and send emails that keep your business in touch with the right people.</p><a class="pw-btn" href="{% url 'contact' %}">Plan a campaign</a><a class="pw-ghost" href="{% url 'case_study' %}">See our work</a><div class="pw-facts"><div><b>5+</b>years in business service</div><div><b>12+</b>customers</div></div></div>
+<div class="pw-art"><span class="pw-chip">New subscriber</span><span class="pw-chip">Campaign sent</span><svg class="pw-box" viewBox="0 0 400 400" width="100%" height="100%" role="img" aria-label="Envelope opening and sending emails"><ellipse cx="200" cy="344" rx="130" ry="10" fill="#dccfff"/><rect x="70" y="180" width="260" height="160" rx="16" fill="#4a24ad"/><path class="pw-back" d="M76 190L200 92l124 98z" fill="#5a30c4" stroke="#5a30c4" stroke-width="10" stroke-linejoin="round"/><g class="pw-fly" style="--x:-140px;--y:-90px;animation-delay:0s"><rect x="178" y="180" width="44" height="30" rx="5" fill="#fff" stroke="#6c3ce0" stroke-width="2"/><path d="M180 183l20 14 20-14" fill="none" stroke="#6c3ce0" stroke-width="2"/></g><g class="pw-fly" style="--x:145px;--y:-110px;animation-delay:0.2s"><rect x="178" y="180" width="44" height="30" rx="5" fill="#fff" stroke="#6c3ce0" stroke-width="2"/><path d="M180 183l20 14 20-14" fill="none" stroke="#6c3ce0" stroke-width="2"/></g><g class="pw-fly" style="--x:-135px;--y:40px;animation-delay:0.4s"><rect x="178" y="180" width="44" height="30" rx="5" fill="#fff" stroke="#6c3ce0" stroke-width="2"/><path d="M180 183l20 14 20-14" fill="none" stroke="#6c3ce0" stroke-width="2"/></g><g class="pw-letter"><rect x="96" y="190" width="208" height="140" rx="10" fill="#fff"/><circle cx="122" cy="218" r="11" fill="#ff8a7a"/><rect x="142" y="212" width="100" height="11" rx="5" fill="#2e1a47"/><rect x="112" y="244" width="176" height="9" rx="4" fill="#e4d8fb"/><rect x="112" y="262" width="150" height="9" rx="4" fill="#e4d8fb"/><rect x="112" y="282" width="80" height="22" rx="11" fill="#6c3ce0"/></g><path d="M70 190l130 90 130-90v134a16 16 0 0 1-16 16H86a16 16 0 0 1-16-16z" fill="#7c4dea"/><path d="M74 336l98-78q28-20 56 0l98 78q-6 4-12 4H86q-6 0-12-4z" fill="#8f66ee"/><path class="pw-front" d="M76 190l124 98 124-98z" fill="#9b78f0" stroke="#9b78f0" stroke-width="10" stroke-linejoin="round"/></svg></div>
+</div>
+</div>
+<div class="pw-tabs"><button class="pw-on"><b></b>Web design</button><button><b></b>Development</button><button><b></b>Email marketing</button></div>
+</div>
+</div>
     <section id="about" class="about section">
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -763,4 +863,9 @@ Planway IT | Home
 
 {% endblock %}
 {% block script %}
+<script>
+const s=[...document.querySelectorAll('#pw-hero .pw-slide')],t=[...document.querySelectorAll('#pw-hero .pw-tabs button')];let n=0;
+function go(i){n=i;s.forEach((e,k)=>e.classList.toggle('pw-on',k===i));t.forEach((e,k)=>{e.classList.remove('pw-on');if(k===i){void e.offsetWidth;e.classList.add('pw-on')}})}
+t.forEach((e,i)=>{e.onclick=()=>go(i);e.addEventListener('animationend',()=>go((i+1)%3))});
+</script>
 {% endblock %}
