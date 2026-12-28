@@ -15,7 +15,7 @@ from django.contrib.auth.hashers import make_password
 from django.template.loader import get_template
 from django.views import View
 from django.core.mail import send_mail
-from sadmin.models import OfficialContactInformation, TeamMambarProfile, Contact, Clients, PortfolioImage,CaseStudy
+from sadmin.models import CampaignReport, EmailCaseStudy, ResultProof,OfficialContactInformation, TeamMambarProfile, Contact, Clients, PortfolioImage,CaseStudy
 
 
 # Create your views here.
@@ -200,3 +200,39 @@ def UiUxDesign(request):
 def WebApplicationDevelopment(request):
     return render(request, "experties/web_application_development.html")
 
+
+
+
+
+def _pct(part, whole):
+    return round(part * 100 / whole, 1) if whole else 0
+
+
+def result(request):
+    reports = CampaignReport.objects.filter(is_active=True).order_by("period_date")
+    t = reports.aggregate(
+        sent=Sum("emails_sent"), opened=Sum("opened"),
+        replied=Sum("replied"), meetings=Sum("meetings_booked"),
+    )
+    sent, opened, replied, meetings = (t[k] or 0 for k in ("sent", "opened", "replied", "meetings"))
+
+    # Stat card gulo shob auto-calculate hoy, kichu hat e likhte hobe na
+    stats = [
+        {"label": "Emails sent", "icon": "bi-send-fill", "value": sent, "decimals": 0, "suffix": "+" if sent else ""},
+        {"label": "Open rate", "icon": "bi-envelope-open-fill", "value": _pct(opened, sent), "decimals": 1, "suffix": "%"},
+        {"label": "Reply rate", "icon": "bi-reply-fill", "value": _pct(replied, sent), "decimals": 1, "suffix": "%"},
+        {"label": "Meetings booked", "icon": "bi-calendar-check-fill", "value": meetings, "decimals": 0, "suffix": ""},
+    ]
+
+    chart_data = {
+        "labels": [r.label for r in reports],
+        "open_rate": [r.open_rate for r in reports],
+        "reply_rate": [r.reply_rate for r in reports],
+    }
+
+    case = EmailCaseStudy.objects.filter(is_active=True).prefetch_related("metrics").first()
+    proofs = ResultProof.objects.filter(is_active=True)
+
+    return render(request, "result.html", {
+        "stats": stats, "chart_data": chart_data, "case": case, "proofs": proofs,
+    })
