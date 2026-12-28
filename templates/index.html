@@ -4,179 +4,1524 @@
 Planway IT | Home
 {% endblock %}
 {% block stylesheet %}
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;600&display=swap"
+      rel="stylesheet">
 <style>
-#pw-hero{--bg:#fbf8ff;--panel:#efe7ff;--ink:#2e1a47;--soft:#66567d;--hot:#6c3ce0;--gold:#6c3ce0}
-#pw-hero *{box-sizing:border-box;margin:0}
-#pw-hero{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.6}
-#pw-hero .pw-wrap{max-width:1100px;margin:auto;padding:20px 22px 32px}
-#pw-hero .pw-btn{display:inline-block;background:var(--hot);color:var(--bg);font-weight:600;text-decoration:none;padding:12px 24px;border-radius:40px}
-#pw-hero .pw-slides{display:grid;margin-top:28px}
-#pw-hero .pw-slide{grid-area:1/1;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;opacity:0;visibility:hidden;transition:.6s}
-#pw-hero .pw-slide.pw-on{opacity:1;visibility:visible}
-#pw-hero h1{font:800 clamp(32px,5.5vw,60px)/1.08 'Bricolage Grotesque',sans-serif;margin-bottom:16px}
-#pw-hero p{color:var(--soft);max-width:46ch;margin-bottom:24px}
-#pw-hero .pw-art{position:relative;height:300px;background:var(--panel);border-radius:140px 24px 24px 24px;overflow:hidden}
-#pw-hero .pw-art i{position:absolute;display:block;border-radius:10px;background:var(--soft)}
-#pw-hero .pw-win{position:absolute;inset:50px 30px 30px;background:var(--ink);border-radius:14px}
-#pw-hero .pw-slide.pw-on .pw-build i{animation:rise .7s both}
-@keyframes rise{from{transform:translateY(30px);opacity:0}}
-#pw-hero pre{position:absolute;inset:50px 24px auto;font:14px/2.1 ui-monospace,monospace;color:var(--gold)}
-#pw-hero pre span{display:block;white-space:nowrap;overflow:hidden;width:0}
-#pw-hero .pw-slide.pw-on pre span{animation:type .8s steps(28) forwards}
-@keyframes type{to{width:100%}}
-#pw-hero .pw-env{position:absolute;left:calc(50% - 55px);top:110px;width:110px;height:76px;background:var(--hot);border-radius:10px;animation:bob 3s ease-in-out infinite}
-#pw-hero .pw-env:before{content:"";position:absolute;inset:0;background:var(--gold);clip-path:polygon(0 0,100% 0,50% 60%)}
-@keyframes bob{50%{transform:translateY(-16px) rotate(-5deg)}}
-#pw-hero .pw-mail{position:absolute;left:calc(50% - 16px);top:135px;width:32px;height:22px;background:var(--ink);border-radius:4px;animation:fly 2.4s ease-out infinite}
-@keyframes fly{from{transform:none;opacity:1}to{transform:translate(var(--x),var(--y)) scale(.6);opacity:0}}
-#pw-hero .pw-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
-#pw-hero .pw-tabs button{background:none;border:0;color:var(--soft);font:600 14px 'DM Sans',sans-serif;text-align:left;cursor:pointer;padding:0}
-#pw-hero .pw-tabs b{display:block;height:4px;background:var(--panel);border-radius:4px;margin-bottom:8px;overflow:hidden}
-#pw-hero .pw-tabs .pw-on{color:var(--ink)}
-#pw-hero .pw-tabs .pw-on b:after{content:"";display:block;height:100%;background:var(--hot);animation:bar 6s linear forwards}
-@keyframes bar{from{width:0}to{width:100%}}
-@media(max-width:700px){
-#pw-hero .pw-slide{grid-template-columns:1fr;gap:24px;align-content:start}
-#pw-hero .pw-art{height:240px}
-}
-@media(prefers-reduced-motion:reduce){
-#pw-hero *{animation:none!important;transition:none!important}
-#pw-hero pre span{width:100%}
-#pw-hero .pw-mail{display:none}
-}
-#pw-hero .pw-wrap{max-width:1200px;padding-top:24px}
-#pw-hero .pw-slides{margin-top:52px}
-#pw-hero .pw-slide{gap:64px}
-#pw-hero h1{font-size:clamp(32px,4.6vw,56px)}
-#pw-hero .pw-ghost{display:inline-block;color:var(--ink);text-decoration:none;font-weight:600;padding:11px 22px;margin-left:10px;border:1px solid var(--soft);border-radius:40px}
-#pw-hero .pw-facts{display:flex;gap:36px;margin-top:30px;color:var(--soft);font-size:14px}
-#pw-hero .pw-facts b{display:block;color:var(--gold);font:800 28px 'Bricolage Grotesque',sans-serif}
-#pw-hero .pw-art{height:400px;border:1px solid rgba(255,255,255,.12)}
-#pw-hero .pw-win{inset:56px 36px 36px}
-#pw-hero .pw-win i:nth-child(2){height:150px!important}
-#pw-hero .pw-win i:nth-child(n+3){top:216px!important;height:72px!important}
-#pw-hero pre{top:100px;left:40px;font-size:17px;line-height:2.4}
-#pw-hero .pw-env{top:160px}
-#pw-hero .pw-mail{top:185px}
-#pw-hero .pw-tabs{margin-top:48px}
-@media(max-width:800px){
-#pw-hero .pw-art{height:300px}
-#pw-hero .pw-win i:nth-child(2){height:80px!important}
-#pw-hero .pw-win i:nth-child(n+3){top:142px!important;height:44px!important}
-#pw-hero .pw-env{top:110px}
-#pw-hero .pw-mail{top:135px}
-#pw-hero pre{top:50px;left:20px;font-size:14px}
-}
-#pw-hero .pw-btn{color:#fff}
-#pw-hero .pw-ghost{border-color:#cbbbee}
-#pw-hero .pw-art{border:0}
-#pw-hero .pw-win{background:#fff;box-shadow:0 18px 40px rgba(76,40,140,.14)}
-#pw-hero .pw-win i{background:#e4d8fb!important}
-#pw-hero .pw-win i:nth-child(1){background:var(--ink)!important}
-#pw-hero .pw-win i:nth-child(2){background:#ff8a7a!important}
-#pw-hero .pw-env{background:#ff8a7a}
-#pw-hero .pw-env:before{background:#ffc2b8}
-#pw-hero .pw-mail{background:var(--hot)}
-#pw-hero .pw-tabs b{background:#e4d8fb}
-#pw-hero .pw-win{animation:float 5s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-10px)}}
-#pw-hero .pw-art .pw-chip{position:absolute;background:#fff;color:var(--hot);font-weight:600;font-size:13px;padding:8px 14px;border-radius:30px;box-shadow:0 8px 20px rgba(76,40,140,.18);animation:float 3.5s ease-in-out infinite;right:14px;top:14px}
-#pw-hero .pw-art .pw-chip+.pw-chip{right:auto;left:14px;top:auto;bottom:14px;animation-delay:1.2s}
-#pw-hero .pw-slide.pw-on h1,#pw-hero .pw-slide.pw-on p{animation:rise .7s both}
-#pw-hero .pw-slide.pw-on p{animation-delay:.15s}
-@media(prefers-reduced-motion:reduce){
-#pw-hero *{animation:none!important}
-}
-#pw-hero .pw-art .pw-box{display:block}
-#pw-hero .pw-door{transform-origin:150px 260px;animation:door 4s ease-in-out infinite}
-@keyframes door{0%,8%,92%,100%{transform:none}22%,78%{transform:scaleY(-.28)}}
-#pw-hero .pw-flag{transform-origin:286px 205px;animation:flag 4s ease-in-out infinite}
-@keyframes flag{0%,100%{transform:rotate(90deg)}20%,85%{transform:none}}
-#pw-hero .pw-ltr{opacity:0;transform-box:fill-box;transform-origin:center;animation:out 4s ease-out infinite backwards}
-@keyframes out{0%,18%{opacity:0;transform:scale(.4)}28%{opacity:1;transform:translate(0,-10px)}68%{opacity:1;transform:translate(var(--x),var(--y)) rotate(-8deg)}80%,100%{opacity:0;transform:translate(var(--x),var(--y))}}
-#pw-hero .pw-slide.pw-on .pw-build i{animation:drop 6s ease-out infinite both}
-#pw-hero .pw-slide.pw-on .pw-build i:nth-child(2){animation-name:drop,paint;animation-duration:6s;animation-delay:.6s}
-#pw-hero .pw-slide.pw-on .pw-build i:nth-child(3){animation-delay:1.3s}
-#pw-hero .pw-slide.pw-on .pw-build i:nth-child(4){animation-delay:1.5s}
-#pw-hero .pw-slide.pw-on .pw-build i:nth-child(5){animation-delay:1.7s}
-@keyframes drop{0%{opacity:0;transform:translateY(-30px) scale(.9)}10%,75%{opacity:1;transform:none}90%,100%{opacity:0}}
-@keyframes paint{0%,40%{filter:none}48%,68%{filter:hue-rotate(250deg)}76%,100%{filter:none}}
-#pw-hero .pw-cur{position:absolute;left:0;top:0;animation:cur 6s ease-in-out infinite}
-@keyframes cur{0%{transform:translate(60px,330px)}10%{transform:translate(160px,90px)}22%{transform:translate(260px,170px)}36%{transform:translate(200px,280px)}48%{transform:translate(380px,160px) scale(.8)}100%{transform:translate(60px,330px)}}
-#pw-hero .pw-phone{position:absolute;right:18px;bottom:-4px;width:92px;height:170px;background:#fff;border:6px solid #2e1a47;border-radius:18px;padding:12px 8px;animation:phone 6s ease-out infinite both}
-#pw-hero .pw-phone u{display:block;height:34px;background:#e4d8fb;border-radius:6px;margin-bottom:8px}
-#pw-hero .pw-phone u:first-child{background:#ff8a7a;height:50px}
-@keyframes phone{0%,45%{opacity:0;transform:translateY(120px)}58%,88%{opacity:1;transform:none}100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){
-#pw-hero .pw-cur{display:none}
-#pw-hero .pw-phone,#pw-hero .pw-slide.pw-on .pw-build i{animation:none!important}
-}
-#pw-hero .pw-art .pw-chip{z-index:2}
-#pw-hero .pw-ed{position:absolute;inset:60px 28px 40px;background:#2e1a47;border-radius:14px;padding:16px 20px;color:#e9ddff;box-shadow:0 18px 40px rgba(76,40,140,.22)}
-#pw-hero .pw-dots{color:#b9a3ee;font-size:13px;margin-bottom:12px}
-#pw-hero .pw-ed code{display:block;white-space:pre;overflow:hidden;width:0;font:15px/2.1 ui-monospace,monospace}
-#pw-hero .pw-ed code:nth-of-type(1){color:#ffb0a3}
-#pw-hero .pw-ed code:nth-of-type(5){color:#ffd27a}
-#pw-hero .pw-slide.pw-on .pw-ed code{animation:c1 6s steps(30) infinite both}
-#pw-hero .pw-slide.pw-on .pw-ed code:nth-of-type(2){animation-name:c2}
-#pw-hero .pw-slide.pw-on .pw-ed code:nth-of-type(3){animation-name:c3}
-#pw-hero .pw-slide.pw-on .pw-ed code:nth-of-type(4){animation-name:c4}
-#pw-hero .pw-slide.pw-on .pw-ed code:nth-of-type(5){animation-name:c5}
-@keyframes c1{0%,0%{width:0}11%,94%{width:100%}100%{width:0}}
-@keyframes c2{0%,11%{width:0}22%,94%{width:100%}100%{width:0}}
-@keyframes c3{0%,22%{width:0}33%,94%{width:100%}100%{width:0}}
-@keyframes c4{0%,33%{width:0}44%,94%{width:100%}100%{width:0}}
-@keyframes c5{0%,44%{width:0}55%,94%{width:100%}100%{width:0}}
-#pw-hero .pw-bar2{position:absolute;left:20px;right:20px;bottom:18px;height:6px;background:#4b3370;border-radius:6px;overflow:hidden}
-#pw-hero .pw-bar2 s{display:block;height:100%;width:0;background:#ff8a7a}
-#pw-hero .pw-slide.pw-on .pw-bar2 s{animation:load 6s linear infinite}
-@keyframes load{0%,55%{width:0}75%,94%{width:100%}100%{width:0}}
-#pw-hero .pw-live{position:absolute;left:50%;bottom:18px;translate:-50% 0;white-space:nowrap;background:#fff;color:#6c3ce0;font-weight:600;padding:10px 18px;border-radius:30px;box-shadow:0 8px 20px rgba(76,40,140,.25);z-index:3;opacity:0}
-#pw-hero .pw-slide.pw-on .pw-live{animation:live 6s ease-out infinite}
-@keyframes live{0%,74%{opacity:0;transform:translateY(20px) scale(.8)}80%,94%{opacity:1;transform:none}100%{opacity:0}}
-#pw-hero .pw-art .pw-chip+.pw-chip:has(~.pw-ed){display:none}
-@media(max-width:800px){
-#pw-hero .pw-ed{inset:50px 14px 30px}
-#pw-hero .pw-ed code{font-size:12px;line-height:1.9}
-}
-@media(prefers-reduced-motion:reduce){
-#pw-hero .pw-ed code{width:100%}
-#pw-hero .pw-live{opacity:1}
-}
-#pw-hero .pw-app{position:absolute;inset:92px 14px 20px 70px;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 20px 45px rgba(46,26,71,.3);z-index:2;opacity:0;display:flex;flex-direction:column;gap:12px}
-#pw-hero .pw-slide.pw-on .pw-app{animation:app 6s ease-out infinite both}
-@keyframes app{0%,60%{opacity:0;transform:translateX(60px) scale(.92)}68%,95%{opacity:1;transform:none}100%{opacity:0}}
-#pw-hero .pw-url{font-size:12px;color:var(--soft);background:var(--panel);border-radius:20px;padding:3px 12px}
-#pw-hero .pw-stats{display:flex;gap:10px}
-#pw-hero .pw-stats span{flex:1;background:var(--panel);color:var(--ink);font-weight:600;font-size:13px;border-radius:10px;padding:10px;text-align:center}
-#pw-hero .pw-chart{flex:1;display:flex;align-items:flex-end;gap:12px;min-height:0;padding-bottom:28px}
-#pw-hero .pw-chart s{flex:1;background:var(--hot);border-radius:6px 6px 0 0;transform-origin:bottom}
-#pw-hero .pw-chart s:last-child{background:#ff8a7a}
-#pw-hero .pw-slide.pw-on .pw-chart s{animation:grow 6s ease-out infinite both}
-@keyframes grow{0%,66%{transform:scaleY(0)}80%,100%{transform:none}}
-@media(max-width:800px){
-#pw-hero .pw-app{inset:60px 10px 14px 30px}
-#pw-hero .pw-stats span{font-size:11px;padding:6px 2px}
-}
-@media(prefers-reduced-motion:reduce){
-#pw-hero .pw-app{display:none}
-}
-#pw-hero .pw-front,#pw-hero .pw-back{transform-origin:200px 190px}
-#pw-hero .pw-front{animation:front 5s ease-in-out infinite}
-@keyframes front{0%,10%{transform:none}18%,82%{transform:scaleY(0)}90%,100%{transform:none}}
-#pw-hero .pw-back{animation:back 5s ease-in-out infinite}
-@keyframes back{0%,18%{transform:scaleY(0)}28%,76%{transform:none}82%,100%{transform:scaleY(0)}}
-#pw-hero .pw-letter{animation:letter 5s ease-in-out infinite}
-@keyframes letter{0%,26%{transform:none}45%,70%{transform:translateY(-115px)}80%,100%{transform:none}}
-#pw-hero .pw-fly{opacity:0;transform-box:fill-box;transform-origin:center;animation:fly2 5s ease-out infinite backwards}
-@keyframes fly2{0%,42%{opacity:0;transform:scale(.4)}48%{opacity:1}68%{opacity:1;transform:translate(var(--x),var(--y)) rotate(-10deg)}76%,100%{opacity:0;transform:translate(var(--x),var(--y))}}
-@media(prefers-reduced-motion:reduce){
-#pw-hero .pw-back,#pw-hero .pw-fly{display:none}
-}
-#pw-hero{padding:110px 0 24px;overflow:hidden}
-#pw-hero h1{color:var(--ink)}
+  #pw-features {
+    background: #fbf8ff;
+    padding: 70px 22px;
+    font-family: 'DM Sans', sans-serif
+  }
 
+  #pw-features .pw-grid {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap: 22px
+  }
+
+  #pw-features .pw-fc {
+    background: #fff;
+    border-radius: 24px;
+    padding: 14px 14px 22px;
+    box-shadow: 0 10px 30px rgba(76, 40, 140, .08);
+    transition: translate .25s, box-shadow .25s
+  }
+
+  #pw-features .pw-fc:hover {
+    translate: 0 -8px;
+    box-shadow: 0 22px 40px rgba(76, 40, 140, .18)
+  }
+
+  #pw-features .pw-g {
+    --c: #1f9d6b;
+    --s: #dcf5e8
+  }
+
+  #pw-features .pw-o {
+    --c: #c77b14;
+    --s: #fff0d6
+  }
+
+  #pw-features .pw-b {
+    --c: #2f7fd6;
+    --s: #e1efff
+  }
+
+  #pw-features .pw-r {
+    --c: #d9535f;
+    --s: #ffe6e8
+  }
+
+  #pw-features .pw-demo {
+    height: 150px;
+    border-radius: 16px;
+    background: var(--s);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px
+  }
+
+  #pw-features h3 {
+    font: 800 20px 'Bricolage Grotesque', sans-serif;
+    color: #2e1a47;
+    margin: 0 8px 8px
+  }
+
+  #pw-features p {
+    color: #66567d;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0 8px
+  }
+
+  #pw-features .l, #pw-features .chat {
+    background: #fff;
+    color: #2e1a47;
+    font-size: 13px;
+    padding: 8px 14px;
+    border-radius: 20px
+  }
+
+  #pw-features .hi {
+    color: var(--c);
+    font-weight: 700;
+    animation: pw-pop 3s ease-in-out infinite
+  }
+
+  #pw-features i {
+    display: block;
+    background: var(--c)
+  }
+
+  #pw-features .dots, #pw-features .ppl {
+    display: flex;
+    gap: 10px
+  }
+
+  #pw-features .dots i, #pw-features .ppl i {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    animation: pw-pop 2.4s ease-in-out infinite
+  }
+
+  #pw-features .dots i:nth-child(2) {
+    opacity: .65;
+    animation-delay: .3s
+  }
+
+  #pw-features .dots i:nth-child(3) {
+    opacity: .35;
+    animation-delay: .6s
+  }
+
+  #pw-features .ppl i:nth-child(2) {
+    animation-delay: .25s
+  }
+
+  #pw-features .ppl i:nth-child(3) {
+    animation-delay: .5s
+  }
+
+  #pw-features .ppl i:nth-child(4) {
+    animation-delay: .75s
+  }
+
+  #pw-features .cal {
+    display: grid;
+    grid-template-columns:repeat(7, 18px);
+    gap: 7px
+  }
+
+  #pw-features .cal i {
+    height: 18px;
+    border-radius: 5px;
+    opacity: .25;
+    animation: pw-day 3.5s infinite
+  }
+
+  #pw-features .cal i:nth-child(1) {
+    animation-delay: 0.0s
+  }
+
+  #pw-features .cal i:nth-child(2) {
+    animation-delay: 0.25s
+  }
+
+  #pw-features .cal i:nth-child(3) {
+    animation-delay: 0.5s
+  }
+
+  #pw-features .cal i:nth-child(4) {
+    animation-delay: 0.75s
+  }
+
+  #pw-features .cal i:nth-child(5) {
+    animation-delay: 1.0s
+  }
+
+  #pw-features .cal i:nth-child(6) {
+    animation-delay: 1.25s
+  }
+
+  #pw-features .cal i:nth-child(7) {
+    animation-delay: 1.5s
+  }
+
+  #pw-features .cal i:nth-child(8) {
+    animation-delay: 1.75s
+  }
+
+  #pw-features .cal i:nth-child(9) {
+    animation-delay: 2.0s
+  }
+
+  #pw-features .cal i:nth-child(10) {
+    animation-delay: 2.25s
+  }
+
+  #pw-features .cal i:nth-child(11) {
+    animation-delay: 2.5s
+  }
+
+  #pw-features .cal i:nth-child(12) {
+    animation-delay: 2.75s
+  }
+
+  #pw-features .cal i:nth-child(13) {
+    animation-delay: 3.0s
+  }
+
+  #pw-features .cal i:nth-child(14) {
+    animation-delay: 3.25s
+  }
+
+  @keyframes pw-pop {
+    50% {
+      transform: scale(1.1)
+    }
+  }
+
+  @keyframes pw-day {
+    0%, 12% {
+      opacity: 1
+    }
+    20%, 100% {
+      opacity: .25
+    }
+  }
+
+  @media (max-width: 1000px) {
+    #pw-features .pw-grid {
+      grid-template-columns:repeat(2, 1fr)
+    }
+  }
+
+  @media (max-width: 600px) {
+    #pw-features .pw-grid {
+      grid-template-columns:1fr
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #pw-features * {
+      animation: none !important;
+      transition: none !important
+    }
+  }
+
+    #pw-hero {
+        --bg: #fbf8ff;
+        --panel: #efe7ff;
+        --ink: #2e1a47;
+        --soft: #66567d;
+        --hot: #6c3ce0;
+        --gold: #6c3ce0
+    }
+
+    #pw-hero * {
+        box-sizing: border-box;
+        margin: 0
+    }
+
+    #pw-hero {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'DM Sans', sans-serif;
+        line-height: 1.6
+    }
+
+    #pw-hero .pw-wrap {
+        max-width: 1100px;
+        margin: auto;
+        padding: 20px 22px 32px
+    }
+
+    #pw-hero .pw-btn {
+        display: inline-block;
+        background: var(--hot);
+        color: var(--bg);
+        font-weight: 600;
+        text-decoration: none;
+        padding: 12px 24px;
+        border-radius: 40px
+    }
+
+    #pw-hero .pw-slides {
+        display: grid;
+        margin-top: 28px
+    }
+
+    #pw-hero .pw-slide {
+        grid-area: 1/1;
+        display: grid;
+        grid-template-columns:1.1fr 1fr;
+        gap: 40px;
+        align-items: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: .6s
+    }
+
+    #pw-hero .pw-slide.pw-on {
+        opacity: 1;
+        visibility: visible
+    }
+
+    #pw-hero h1 {
+        font: 800 clamp(32px, 5.5vw, 60px)/1.08 'Bricolage Grotesque', sans-serif;
+        margin-bottom: 16px
+    }
+
+    #pw-hero p {
+        color: var(--soft);
+        max-width: 46ch;
+        margin-bottom: 24px
+    }
+
+    #pw-hero .pw-art {
+        position: relative;
+        height: 300px;
+        background: var(--panel);
+        border-radius: 140px 24px 24px 24px;
+        overflow: hidden
+    }
+
+    #pw-hero .pw-art i {
+        position: absolute;
+        display: block;
+        border-radius: 10px;
+        background: var(--soft)
+    }
+
+    #pw-hero .pw-win {
+        position: absolute;
+        inset: 50px 30px 30px;
+        background: var(--ink);
+        border-radius: 14px
+    }
+
+    #pw-hero .pw-slide.pw-on .pw-build i {
+        animation: rise .7s both
+    }
+
+    @keyframes rise {
+        from {
+            transform: translateY(30px);
+            opacity: 0
+        }
+    }
+
+    #pw-hero pre {
+        position: absolute;
+        inset: 50px 24px auto;
+        font: 14px/2.1 ui-monospace, monospace;
+        color: var(--gold)
+    }
+
+    #pw-hero pre span {
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        width: 0
+    }
+
+    #pw-hero .pw-slide.pw-on pre span {
+        animation: type .8s steps(28) forwards
+    }
+
+    @keyframes type {
+        to {
+            width: 100%
+        }
+    }
+
+    #pw-hero .pw-env {
+        position: absolute;
+        left: calc(50% - 55px);
+        top: 110px;
+        width: 110px;
+        height: 76px;
+        background: var(--hot);
+        border-radius: 10px;
+        animation: bob 3s ease-in-out infinite
+    }
+
+    #pw-hero .pw-env:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--gold);
+        clip-path: polygon(0 0, 100% 0, 50% 60%)
+    }
+
+    @keyframes bob {
+        50% {
+            transform: translateY(-16px) rotate(-5deg)
+        }
+    }
+
+    #pw-hero .pw-mail {
+        position: absolute;
+        left: calc(50% - 16px);
+        top: 135px;
+        width: 32px;
+        height: 22px;
+        background: var(--ink);
+        border-radius: 4px;
+        animation: fly 2.4s ease-out infinite
+    }
+
+    @keyframes fly {
+        from {
+            transform: none;
+            opacity: 1
+        }
+        to {
+            transform: translate(var(--x), var(--y)) scale(.6);
+            opacity: 0
+        }
+    }
+
+    #pw-hero .pw-tabs {
+        display: grid;
+        grid-template-columns:repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 30px
+    }
+
+    #pw-hero .pw-tabs button {
+        background: none;
+        border: 0;
+        color: var(--soft);
+        font: 600 14px 'DM Sans', sans-serif;
+        text-align: left;
+        cursor: pointer;
+        padding: 0
+    }
+
+    #pw-hero .pw-tabs b {
+        display: block;
+        height: 4px;
+        background: var(--panel);
+        border-radius: 4px;
+        margin-bottom: 8px;
+        overflow: hidden
+    }
+
+    #pw-hero .pw-tabs .pw-on {
+        color: var(--ink)
+    }
+
+    #pw-hero .pw-tabs .pw-on b:after {
+        content: "";
+        display: block;
+        height: 100%;
+        background: var(--hot);
+        animation: bar 6s linear forwards
+    }
+
+    @keyframes bar {
+        from {
+            width: 0
+        }
+        to {
+            width: 100%
+        }
+    }
+
+    @media (max-width: 700px) {
+        #pw-hero .pw-slide {
+            grid-template-columns:1fr;
+            gap: 24px;
+            align-content: start
+        }
+
+        #pw-hero .pw-art {
+            height: 240px
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #pw-hero * {
+            animation: none !important;
+            transition: none !important
+        }
+
+        #pw-hero pre span {
+            width: 100%
+        }
+
+        #pw-hero .pw-mail {
+            display: none
+        }
+    }
+
+    #pw-hero .pw-wrap {
+        max-width: 1200px;
+        padding-top: 24px
+    }
+
+    #pw-hero .pw-slides {
+        margin-top: 52px
+    }
+
+    #pw-hero .pw-slide {
+        gap: 64px
+    }
+
+    #pw-hero h1 {
+        font-size: clamp(32px, 4.6vw, 56px)
+    }
+
+    #pw-hero .pw-ghost {
+        display: inline-block;
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 600;
+        padding: 11px 22px;
+        margin-left: 10px;
+        border: 1px solid var(--soft);
+        border-radius: 40px
+    }
+
+    #pw-hero .pw-facts {
+        display: flex;
+        gap: 36px;
+        margin-top: 30px;
+        color: var(--soft);
+        font-size: 14px
+    }
+
+    #pw-hero .pw-facts b {
+        display: block;
+        color: var(--gold);
+        font: 800 28px 'Bricolage Grotesque', sans-serif
+    }
+
+    #pw-hero .pw-art {
+        height: 400px;
+        border: 1px solid rgba(255, 255, 255, .12)
+    }
+
+    #pw-hero .pw-win {
+        inset: 56px 36px 36px
+    }
+
+    #pw-hero .pw-win i:nth-child(2) {
+        height: 150px !important
+    }
+
+    #pw-hero .pw-win i:nth-child(n+3) {
+        top: 216px !important;
+        height: 72px !important
+    }
+
+    #pw-hero pre {
+        top: 100px;
+        left: 40px;
+        font-size: 17px;
+        line-height: 2.4
+    }
+
+    #pw-hero .pw-env {
+        top: 160px
+    }
+
+    #pw-hero .pw-mail {
+        top: 185px
+    }
+
+    #pw-hero .pw-tabs {
+        margin-top: 48px
+    }
+
+    @media (max-width: 800px) {
+        #pw-hero .pw-art {
+            height: 300px
+        }
+
+        #pw-hero .pw-win i:nth-child(2) {
+            height: 80px !important
+        }
+
+        #pw-hero .pw-win i:nth-child(n+3) {
+            top: 142px !important;
+            height: 44px !important
+        }
+
+        #pw-hero .pw-env {
+            top: 110px
+        }
+
+        #pw-hero .pw-mail {
+            top: 135px
+        }
+
+        #pw-hero pre {
+            top: 50px;
+            left: 20px;
+            font-size: 14px
+        }
+    }
+
+    #pw-hero .pw-btn {
+        color: #fff
+    }
+
+    #pw-hero .pw-ghost {
+        border-color: #cbbbee
+    }
+
+    #pw-hero .pw-art {
+        border: 0
+    }
+
+    #pw-hero .pw-win {
+        background: #fff;
+        box-shadow: 0 18px 40px rgba(76, 40, 140, .14)
+    }
+
+    #pw-hero .pw-win i {
+        background: #e4d8fb !important
+    }
+
+    #pw-hero .pw-win i:nth-child(1) {
+        background: var(--ink) !important
+    }
+
+    #pw-hero .pw-win i:nth-child(2) {
+        background: #ff8a7a !important
+    }
+
+    #pw-hero .pw-env {
+        background: #ff8a7a
+    }
+
+    #pw-hero .pw-env:before {
+        background: #ffc2b8
+    }
+
+    #pw-hero .pw-mail {
+        background: var(--hot)
+    }
+
+    #pw-hero .pw-tabs b {
+        background: #e4d8fb
+    }
+
+    #pw-hero .pw-win {
+        animation: float 5s ease-in-out infinite
+    }
+
+    @keyframes float {
+        50% {
+            transform: translateY(-10px)
+        }
+    }
+
+    #pw-hero .pw-art .pw-chip {
+        position: absolute;
+        background: #fff;
+        color: var(--hot);
+        font-weight: 600;
+        font-size: 13px;
+        padding: 8px 14px;
+        border-radius: 30px;
+        box-shadow: 0 8px 20px rgba(76, 40, 140, .18);
+        animation: float 3.5s ease-in-out infinite;
+        right: 14px;
+        top: 14px
+    }
+
+    #pw-hero .pw-art .pw-chip + .pw-chip {
+        right: auto;
+        left: 14px;
+        top: auto;
+        bottom: 14px;
+        animation-delay: 1.2s
+    }
+
+    #pw-hero .pw-slide.pw-on h1, #pw-hero .pw-slide.pw-on p {
+        animation: rise .7s both
+    }
+
+    #pw-hero .pw-slide.pw-on p {
+        animation-delay: .15s
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #pw-hero * {
+            animation: none !important
+        }
+    }
+
+    #pw-hero .pw-art .pw-box {
+        display: block
+    }
+
+    #pw-hero .pw-door {
+        transform-origin: 150px 260px;
+        animation: door 4s ease-in-out infinite
+    }
+
+    @keyframes door {
+        0%, 8%, 92%, 100% {
+            transform: none
+        }
+        22%, 78% {
+            transform: scaleY(-.28)
+        }
+    }
+
+    #pw-hero .pw-flag {
+        transform-origin: 286px 205px;
+        animation: flag 4s ease-in-out infinite
+    }
+
+    @keyframes flag {
+        0%, 100% {
+            transform: rotate(90deg)
+        }
+        20%, 85% {
+            transform: none
+        }
+    }
+
+    #pw-hero .pw-ltr {
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: out 4s ease-out infinite backwards
+    }
+
+    @keyframes out {
+        0%, 18% {
+            opacity: 0;
+            transform: scale(.4)
+        }
+        28% {
+            opacity: 1;
+            transform: translate(0, -10px)
+        }
+        68% {
+            opacity: 1;
+            transform: translate(var(--x), var(--y)) rotate(-8deg)
+        }
+        80%, 100% {
+            opacity: 0;
+            transform: translate(var(--x), var(--y))
+        }
+    }
+
+    #pw-hero .pw-slide.pw-on .pw-build i {
+        animation: drop 6s ease-out infinite both
+    }
+
+    #pw-hero .pw-slide.pw-on .pw-build i:nth-child(2) {
+        animation-name: drop, paint;
+        animation-duration: 6s;
+        animation-delay: .6s
+    }
+
+    #pw-hero .pw-slide.pw-on .pw-build i:nth-child(3) {
+        animation-delay: 1.3s
+    }
+
+    #pw-hero .pw-slide.pw-on .pw-build i:nth-child(4) {
+        animation-delay: 1.5s
+    }
+
+    #pw-hero .pw-slide.pw-on .pw-build i:nth-child(5) {
+        animation-delay: 1.7s
+    }
+
+    @keyframes drop {
+        0% {
+            opacity: 0;
+            transform: translateY(-30px) scale(.9)
+        }
+        10%, 75% {
+            opacity: 1;
+            transform: none
+        }
+        90%, 100% {
+            opacity: 0
+        }
+    }
+
+    @keyframes paint {
+        0%, 40% {
+            filter: none
+        }
+        48%, 68% {
+            filter: hue-rotate(250deg)
+        }
+        76%, 100% {
+            filter: none
+        }
+    }
+
+    #pw-hero .pw-cur {
+        position: absolute;
+        left: 0;
+        top: 0;
+        animation: cur 6s ease-in-out infinite
+    }
+
+    @keyframes cur {
+        0% {
+            transform: translate(60px, 330px)
+        }
+        10% {
+            transform: translate(160px, 90px)
+        }
+        22% {
+            transform: translate(260px, 170px)
+        }
+        36% {
+            transform: translate(200px, 280px)
+        }
+        48% {
+            transform: translate(380px, 160px) scale(.8)
+        }
+        100% {
+            transform: translate(60px, 330px)
+        }
+    }
+
+    #pw-hero .pw-phone {
+        position: absolute;
+        right: 18px;
+        bottom: -4px;
+        width: 92px;
+        height: 170px;
+        background: #fff;
+        border: 6px solid #2e1a47;
+        border-radius: 18px;
+        padding: 12px 8px;
+        animation: phone 6s ease-out infinite both
+    }
+
+    #pw-hero .pw-phone u {
+        display: block;
+        height: 34px;
+        background: #e4d8fb;
+        border-radius: 6px;
+        margin-bottom: 8px
+    }
+
+    #pw-hero .pw-phone u:first-child {
+        background: #ff8a7a;
+        height: 50px
+    }
+
+    @keyframes phone {
+        0%, 45% {
+            opacity: 0;
+            transform: translateY(120px)
+        }
+        58%, 88% {
+            opacity: 1;
+            transform: none
+        }
+        100% {
+            opacity: 0
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #pw-hero .pw-cur {
+            display: none
+        }
+
+        #pw-hero .pw-phone, #pw-hero .pw-slide.pw-on .pw-build i {
+            animation: none !important
+        }
+    }
+
+    #pw-hero .pw-art .pw-chip {
+        z-index: 2
+    }
+
+    #pw-hero .pw-ed {
+        position: absolute;
+        inset: 60px 28px 40px;
+        background: #2e1a47;
+        border-radius: 14px;
+        padding: 16px 20px;
+        color: #e9ddff;
+        box-shadow: 0 18px 40px rgba(76, 40, 140, .22)
+    }
+
+    #pw-hero .pw-dots {
+        color: #b9a3ee;
+        font-size: 13px;
+        margin-bottom: 12px
+    }
+
+    #pw-hero .pw-ed code {
+        display: block;
+        white-space: pre;
+        overflow: hidden;
+        width: 0;
+        font: 15px/2.1 ui-monospace, monospace
+    }
+
+    #pw-hero .pw-ed code:nth-of-type(1) {
+        color: #ffb0a3
+    }
+
+    #pw-hero .pw-ed code:nth-of-type(5) {
+        color: #ffd27a
+    }
+
+    #pw-hero .pw-slide.pw-on .pw-ed code {
+        animation: c1 6s steps(30) infinite both
+    }
+
+    #pw-hero .pw-slide.pw-on .pw-ed code:nth-of-type(2) {
+        animation-name: c2
+    }
+
+    #pw-hero .pw-slide.pw-on .pw-ed code:nth-of-type(3) {
+        animation-name: c3
+    }
+
+    #pw-hero .pw-slide.pw-on .pw-ed code:nth-of-type(4) {
+        animation-name: c4
+    }
+
+    #pw-hero .pw-slide.pw-on .pw-ed code:nth-of-type(5) {
+        animation-name: c5
+    }
+
+    @keyframes c1 {
+        0%, 0% {
+            width: 0
+        }
+        11%, 94% {
+            width: 100%
+        }
+        100% {
+            width: 0
+        }
+    }
+
+    @keyframes c2 {
+        0%, 11% {
+            width: 0
+        }
+        22%, 94% {
+            width: 100%
+        }
+        100% {
+            width: 0
+        }
+    }
+
+    @keyframes c3 {
+        0%, 22% {
+            width: 0
+        }
+        33%, 94% {
+            width: 100%
+        }
+        100% {
+            width: 0
+        }
+    }
+
+    @keyframes c4 {
+        0%, 33% {
+            width: 0
+        }
+        44%, 94% {
+            width: 100%
+        }
+        100% {
+            width: 0
+        }
+    }
+
+    @keyframes c5 {
+        0%, 44% {
+            width: 0
+        }
+        55%, 94% {
+            width: 100%
+        }
+        100% {
+            width: 0
+        }
+    }
+
+    #pw-hero .pw-bar2 {
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        bottom: 18px;
+        height: 6px;
+        background: #4b3370;
+        border-radius: 6px;
+        overflow: hidden
+    }
+
+    #pw-hero .pw-bar2 s {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: #ff8a7a
+    }
+
+    #pw-hero .pw-slide.pw-on .pw-bar2 s {
+        animation: load 6s linear infinite
+    }
+
+    @keyframes load {
+        0%, 55% {
+            width: 0
+        }
+        75%, 94% {
+            width: 100%
+        }
+        100% {
+            width: 0
+        }
+    }
+
+    #pw-hero .pw-live {
+        position: absolute;
+        left: 50%;
+        bottom: 18px;
+        translate: -50% 0;
+        white-space: nowrap;
+        background: #fff;
+        color: #6c3ce0;
+        font-weight: 600;
+        padding: 10px 18px;
+        border-radius: 30px;
+        box-shadow: 0 8px 20px rgba(76, 40, 140, .25);
+        z-index: 3;
+        opacity: 0
+    }
+
+    #pw-hero .pw-slide.pw-on .pw-live {
+        animation: live 6s ease-out infinite
+    }
+
+    @keyframes live {
+        0%, 74% {
+            opacity: 0;
+            transform: translateY(20px) scale(.8)
+        }
+        80%, 94% {
+            opacity: 1;
+            transform: none
+        }
+        100% {
+            opacity: 0
+        }
+    }
+
+    #pw-hero .pw-art .pw-chip + .pw-chip:has(~.pw-ed) {
+        display: none
+    }
+
+    @media (max-width: 800px) {
+        #pw-hero .pw-ed {
+            inset: 50px 14px 30px
+        }
+
+        #pw-hero .pw-ed code {
+            font-size: 12px;
+            line-height: 1.9
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #pw-hero .pw-ed code {
+            width: 100%
+        }
+
+        #pw-hero .pw-live {
+            opacity: 1
+        }
+    }
+
+    #pw-hero .pw-app {
+        position: absolute;
+        inset: 92px 14px 20px 70px;
+        background: #fff;
+        border-radius: 14px;
+        padding: 12px 16px;
+        box-shadow: 0 20px 45px rgba(46, 26, 71, .3);
+        z-index: 2;
+        opacity: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px
+    }
+
+    #pw-hero .pw-slide.pw-on .pw-app {
+        animation: app 6s ease-out infinite both
+    }
+
+    @keyframes app {
+        0%, 60% {
+            opacity: 0;
+            transform: translateX(60px) scale(.92)
+        }
+        68%, 95% {
+            opacity: 1;
+            transform: none
+        }
+        100% {
+            opacity: 0
+        }
+    }
+
+    #pw-hero .pw-url {
+        font-size: 12px;
+        color: var(--soft);
+        background: var(--panel);
+        border-radius: 20px;
+        padding: 3px 12px
+    }
+
+    #pw-hero .pw-stats {
+        display: flex;
+        gap: 10px
+    }
+
+    #pw-hero .pw-stats span {
+        flex: 1;
+        background: var(--panel);
+        color: var(--ink);
+        font-weight: 600;
+        font-size: 13px;
+        border-radius: 10px;
+        padding: 10px;
+        text-align: center
+    }
+
+    #pw-hero .pw-chart {
+        flex: 1;
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+        min-height: 0;
+        padding-bottom: 28px
+    }
+
+    #pw-hero .pw-chart s {
+        flex: 1;
+        background: var(--hot);
+        border-radius: 6px 6px 0 0;
+        transform-origin: bottom
+    }
+
+    #pw-hero .pw-chart s:last-child {
+        background: #ff8a7a
+    }
+
+    #pw-hero .pw-slide.pw-on .pw-chart s {
+        animation: grow 6s ease-out infinite both
+    }
+
+    @keyframes grow {
+        0%, 66% {
+            transform: scaleY(0)
+        }
+        80%, 100% {
+            transform: none
+        }
+    }
+
+    @media (max-width: 800px) {
+        #pw-hero .pw-app {
+            inset: 60px 10px 14px 30px
+        }
+
+        #pw-hero .pw-stats span {
+            font-size: 11px;
+            padding: 6px 2px
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #pw-hero .pw-app {
+            display: none
+        }
+    }
+
+    #pw-hero .pw-front, #pw-hero .pw-back {
+        transform-origin: 200px 190px
+    }
+
+    #pw-hero .pw-front {
+        animation: front 5s ease-in-out infinite
+    }
+
+    @keyframes front {
+        0%, 10% {
+            transform: none
+        }
+        18%, 82% {
+            transform: scaleY(0)
+        }
+        90%, 100% {
+            transform: none
+        }
+    }
+
+    #pw-hero .pw-back {
+        animation: back 5s ease-in-out infinite
+    }
+
+    @keyframes back {
+        0%, 18% {
+            transform: scaleY(0)
+        }
+        28%, 76% {
+            transform: none
+        }
+        82%, 100% {
+            transform: scaleY(0)
+        }
+    }
+
+    #pw-hero .pw-letter {
+        animation: letter 5s ease-in-out infinite
+    }
+
+    @keyframes letter {
+        0%, 26% {
+            transform: none
+        }
+        45%, 70% {
+            transform: translateY(-115px)
+        }
+        80%, 100% {
+            transform: none
+        }
+    }
+
+    #pw-hero .pw-fly {
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: fly2 5s ease-out infinite backwards
+    }
+
+    @keyframes fly2 {
+        0%, 42% {
+            opacity: 0;
+            transform: scale(.4)
+        }
+        48% {
+            opacity: 1
+        }
+        68% {
+            opacity: 1;
+            transform: translate(var(--x), var(--y)) rotate(-10deg)
+        }
+        76%, 100% {
+            opacity: 0;
+            transform: translate(var(--x), var(--y))
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #pw-hero .pw-back, #pw-hero .pw-fly {
+            display: none
+        }
+    }
+
+    #pw-hero {
+        padding: 110px 0 24px;
+        overflow: hidden
+    }
+
+    #pw-hero h1 {
+        color: var(--ink)
+    }
+
+      #testimonials.pw-tm {
+        background: #fbf8ff;
+        padding: 80px 0;
+        font-family: 'DM Sans', sans-serif
+    }
+
+    .pw-tm .pw-head {
+        text-align: center;
+        margin-bottom: 36px
+    }
+
+    .pw-tm .pw-head h2 {
+        font: 800 clamp(30px, 4vw, 44px) 'Bricolage Grotesque', sans-serif;
+        color: #2e1a47;
+        margin: 0 0 8px
+    }
+
+    .pw-tm .pw-head p {
+        color: #66567d;
+        margin: 0
+    }
+
+    .pw-tm .pw-logos div {
+        background: #fff;
+        border-radius: 18px;
+        height: 96px;
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 24px rgba(76, 40, 140, .07)
+    }
+
+    .pw-tm .pw-logos img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain
+    }
+
+    .pw-tm .pw-cards {
+        display: grid;
+        grid-template-columns:repeat(3, 1fr);
+        gap: 22px
+    }
+
+    .pw-tm .pw-card {
+        --c: #1f9d6b;
+        --s: #dcf5e8;
+        background: #fff;
+        border-radius: 24px;
+        padding: 14px 14px 22px;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 10px 30px rgba(76, 40, 140, .08);
+        transition: translate .25s, box-shadow .25s
+    }
+
+    .pw-tm .pw-card:hover {
+        translate: 0 -8px;
+        box-shadow: 0 22px 40px rgba(76, 40, 140, .18)
+    }
+
+    .pw-tm .pw-o {
+        --c: #c77b14;
+        --s: #fff0d6
+    }
+
+    .pw-tm .pw-b {
+        --c: #2f7fd6;
+        --s: #e1efff
+    }
+
+    .pw-tm .pw-person {
+        background: var(--s);
+        border-radius: 16px;
+        padding: 22px 14px;
+        text-align: center;
+        margin-bottom: 18px
+    }
+
+    .pw-tm .pw-person img {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: top;
+        border: 4px solid #fff;
+        margin-bottom: 10px
+    }
+
+    .pw-tm h3 {
+        font: 800 19px 'Bricolage Grotesque', sans-serif;
+        color: #2e1a47;
+        margin: 0
+    }
+
+    .pw-tm .pw-role {
+        display: block;
+        color: #66567d;
+        font-size: 13px
+    }
+
+    .pw-tm .pw-stars {
+        color: var(--c);
+        letter-spacing: 3px;
+        margin-top: 6px
+    }
+
+    .pw-tm blockquote {
+        color: #66567d;
+        font-size: 15px;
+        line-height: 1.7;
+        margin: 0;
+        padding: 0 8px
+    }
+
+    /* logo slider */
+    .pw-tm .pw-logos {
+        display: block;
+        overflow: hidden;
+        padding: 4px 0 20px;
+        margin-bottom: 12px;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)
+    }
+
+    .pw-tm .pw-track {
+        display: flex;
+        width: max-content;
+        animation: tm-slide 20s linear infinite
+    }
+
+    .pw-tm .pw-logos .pw-track div {
+        flex: 0 0 260px;
+        margin-right: 22px
+    }
+
+    .pw-tm .pw-logos:hover .pw-track {
+        animation-play-state: paused
+    }
+
+    /* photo: pulse ring + float */
+    .pw-tm .pw-ava {
+        position: relative;
+        width: 84px;
+        height: 84px;
+        margin: 0 auto 12px;
+        animation: tm-float 3.5s ease-in-out infinite
+    }
+
+    .pw-tm .pw-ava:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 2px solid var(--c);
+        animation: tm-ring 2.4s ease-out infinite;
+        pointer-events: none
+    }
+
+    .pw-tm .pw-person .pw-ava img {
+        display: block;
+        margin: 0
+    }
+
+    /* stars */
+    .pw-tm .pw-stars span {
+        display: inline-block;
+        animation: tm-pop 2.4s ease-in-out infinite
+    }
+
+    .pw-tm .pw-stars span:nth-child(2) {
+        animation-delay: .15s
+    }
+
+    .pw-tm .pw-stars span:nth-child(3) {
+        animation-delay: .3s
+    }
+
+    .pw-tm .pw-stars span:nth-child(4) {
+        animation-delay: .45s
+    }
+
+    .pw-tm .pw-stars span:nth-child(5) {
+        animation-delay: .6s
+    }
+
+    .pw-tm .pw-o .pw-ava, .pw-tm .pw-o .pw-ava:after {
+        animation-delay: .6s
+    }
+
+    .pw-tm .pw-b .pw-ava, .pw-tm .pw-b .pw-ava:after {
+        animation-delay: 1.2s
+    }
+
+    @keyframes tm-slide {
+        to {
+            transform: translateX(-50%)
+        }
+    }
+
+    @keyframes tm-float {
+        50% {
+            transform: translateY(-8px)
+        }
+    }
+
+    @keyframes tm-ring {
+        from {
+            transform: scale(1);
+            opacity: .8
+        }
+        to {
+            transform: scale(1.45);
+            opacity: 0
+        }
+    }
+
+    @keyframes tm-pop {
+        0%, 30%, 100% {
+            transform: none
+        }
+        15% {
+            transform: scale(1.4) rotate(15deg)
+        }
+    }
+
+    @media (max-width: 992px) {
+        .pw-tm .pw-cards {
+            grid-template-columns:repeat(2, 1fr)
+        }
+    }
+
+    @media (max-width: 600px) {
+        .pw-tm .pw-cards {
+            grid-template-columns:1fr
+        }
+
+        .pw-tm .pw-logos .pw-track div {
+            flex-basis: 180px
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .pw-tm *, .pw-tm *:after {
+            animation: none !important;
+            transition: none !important
+        }
+    }
 </style>
 {% endblock %}
 {% block header %}
@@ -184,688 +1529,789 @@ Planway IT | Home
 {% block content %}
 
 
+<div id="pw-hero">
+    <div class="pw-wrap">
+        <div class="pw-slides">
+            <div class="pw-slide pw-on">
+                <div><h1>Websites that make your business look its best</h1>
+                    <p>Planway IT designs clear, mobile-friendly websites built around your brand and your
+                        customers.</p><a class="pw-btn" href="{% url 'contact' %}">Start your website</a><a
+                            class="pw-ghost" href="{% url 'case_study' %}">See our work</a>
+                    <div class="pw-facts">
+                        <div><b>5+</b>years in business service</div>
+                        <div><b>160+</b>customers</div>
+                    </div>
+                </div>
+                <div class="pw-art"><span class="pw-chip">Mobile friendly</span><span class="pw-chip">Your brand</span>
+                    <div class="pw-win pw-build"><i
+                            style="left:16px;top:16px;width:45%;height:18px;background:var(--panel)"></i><i
+                            style="left:16px;right:16px;top:46px;height:90px;background:var(--hot);animation-delay:.2s"></i><i
+                            style="left:16px;width:27%;top:150px;height:50px;animation-delay:.4s"></i><i
+                            style="left:36%;width:27%;top:150px;height:50px;animation-delay:.55s"></i><i
+                            style="right:16px;width:27%;top:150px;height:50px;animation-delay:.7s"></i></div>
+                    <span class="pw-phone"><u></u><u></u><u></u></span>
+                    <svg class="pw-cur" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 2l16 10-7 1.5-3.5 7z" fill="#2e1a47" stroke="#fff" stroke-width="1.5"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="pw-slide">
+                <div><h1>Web applications built with Python and Django</h1>
+                    <p>From company sites to custom dashboards, we build and deploy software that fits the way you
+                        work.</p><a class="pw-btn" href="{% url 'contact' %}">Discuss your project</a><a
+                            class="pw-ghost" href="{% url 'case_study' %}">See our work</a>
+                    <div class="pw-facts">
+                        <div><b>5+</b>years in business service</div>
+                        <div><b>12+</b>customers</div>
+                    </div>
+                </div>
+                <div class="pw-art"><span class="pw-chip">Python + Django</span><span class="pw-chip">Deployed</span>
+                    <div class="pw-ed">
+                        <div class="pw-dots">models.py</div>
+                        <code style="--d:0">class Project(models.Model):</code><code style="--d:1"> name = "Your
+                        business"</code><code style="--d:2"> secure = True</code><code style="--d:3"> def
+                        launch(self):</code><code style="--d:4"> return "Live"</code>
+                        <div class="pw-bar2"><s></s></div>
+                    </div>
+                    <div class="pw-app">
+                        <div class="pw-url">● ● ●&nbsp; yourbusiness.com/dashboard</div>
+                        <div class="pw-stats"><span>Orders</span><span>Customers</span><span>Reports</span></div>
+                        <div class="pw-chart"><s style="height:35%;animation-delay:0.0s"></s><s
+                                style="height:55%;animation-delay:0.1s"></s><s
+                                style="height:45%;animation-delay:0.2s"></s><s
+                                style="height:70%;animation-delay:0.30000000000000004s"></s><s
+                                style="height:60%;animation-delay:0.4s"></s><s
+                                style="height:95%;animation-delay:0.5s"></s></div>
+                    </div>
+                    <div class="pw-live">✓ Deployed: your site is live</div>
+                </div>
+            </div>
+            <div class="pw-slide">
+                <div><h1>Email campaigns that bring customers back</h1>
+                    <p>We plan, design and send emails that keep your business in touch with the right people.</p><a
+                            class="pw-btn" href="{% url 'contact' %}">Plan a campaign</a><a class="pw-ghost"
+                                                                                            href="{% url 'case_study' %}">See
+                        our work</a>
+                    <div class="pw-facts">
+                        <div><b>5+</b>years in business service</div>
+                        <div><b>12+</b>customers</div>
+                    </div>
+                </div>
+                <div class="pw-art"><span class="pw-chip">New subscriber</span><span
+                        class="pw-chip">Campaign sent</span>
+                    <svg class="pw-box" viewBox="0 0 400 400" width="100%" height="100%" role="img"
+                         aria-label="Envelope opening and sending emails">
+                        <ellipse cx="200" cy="344" rx="130" ry="10" fill="#dccfff"/>
+                        <rect x="70" y="180" width="260" height="160" rx="16" fill="#4a24ad"/>
+                        <path class="pw-back" d="M76 190L200 92l124 98z" fill="#5a30c4" stroke="#5a30c4"
+                              stroke-width="10" stroke-linejoin="round"/>
+                        <g class="pw-fly" style="--x:-140px;--y:-90px;animation-delay:0s">
+                            <rect x="178" y="180" width="44" height="30" rx="5" fill="#fff" stroke="#6c3ce0"
+                                  stroke-width="2"/>
+                            <path d="M180 183l20 14 20-14" fill="none" stroke="#6c3ce0" stroke-width="2"/>
+                        </g>
+                        <g class="pw-fly" style="--x:145px;--y:-110px;animation-delay:0.2s">
+                            <rect x="178" y="180" width="44" height="30" rx="5" fill="#fff" stroke="#6c3ce0"
+                                  stroke-width="2"/>
+                            <path d="M180 183l20 14 20-14" fill="none" stroke="#6c3ce0" stroke-width="2"/>
+                        </g>
+                        <g class="pw-fly" style="--x:-135px;--y:40px;animation-delay:0.4s">
+                            <rect x="178" y="180" width="44" height="30" rx="5" fill="#fff" stroke="#6c3ce0"
+                                  stroke-width="2"/>
+                            <path d="M180 183l20 14 20-14" fill="none" stroke="#6c3ce0" stroke-width="2"/>
+                        </g>
+                        <g class="pw-letter">
+                            <rect x="96" y="190" width="208" height="140" rx="10" fill="#fff"/>
+                            <circle cx="122" cy="218" r="11" fill="#ff8a7a"/>
+                            <rect x="142" y="212" width="100" height="11" rx="5" fill="#2e1a47"/>
+                            <rect x="112" y="244" width="176" height="9" rx="4" fill="#e4d8fb"/>
+                            <rect x="112" y="262" width="150" height="9" rx="4" fill="#e4d8fb"/>
+                            <rect x="112" y="282" width="80" height="22" rx="11" fill="#6c3ce0"/>
+                        </g>
+                        <path d="M70 190l130 90 130-90v134a16 16 0 0 1-16 16H86a16 16 0 0 1-16-16z" fill="#7c4dea"/>
+                        <path d="M74 336l98-78q28-20 56 0l98 78q-6 4-12 4H86q-6 0-12-4z" fill="#8f66ee"/>
+                        <path class="pw-front" d="M76 190l124 98 124-98z" fill="#9b78f0" stroke="#9b78f0"
+                              stroke-width="10" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="pw-tabs">
+            <button class="pw-on"><b></b>Web design</button>
+            <button><b></b>Development</button>
+            <button><b></b>Email marketing</button>
+        </div>
+    </div>
+</div>
+<section id="about" class="about section">
 
-    <div id="pw-hero">
-<div class="pw-wrap">
-<div class="pw-slides">
-<div class="pw-slide pw-on">
-<div><h1>Websites that make your business look its best</h1><p>Planway IT designs clear, mobile-friendly websites built around your brand and your customers.</p><a class="pw-btn" href="{% url 'contact' %}">Start your website</a><a class="pw-ghost" href="{% url 'case_study' %}">See our work</a><div class="pw-facts"><div><b>5+</b>years in business service</div><div><b>12+</b>customers</div></div></div>
-<div class="pw-art"><span class="pw-chip">Mobile friendly</span><span class="pw-chip">Your brand</span><div class="pw-win pw-build"><i style="left:16px;top:16px;width:45%;height:18px;background:var(--panel)"></i><i style="left:16px;right:16px;top:46px;height:90px;background:var(--hot);animation-delay:.2s"></i><i style="left:16px;width:27%;top:150px;height:50px;animation-delay:.4s"></i><i style="left:36%;width:27%;top:150px;height:50px;animation-delay:.55s"></i><i style="right:16px;width:27%;top:150px;height:50px;animation-delay:.7s"></i></div><span class="pw-phone"><u></u><u></u><u></u></span><svg class="pw-cur" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 10-7 1.5-3.5 7z" fill="#2e1a47" stroke="#fff" stroke-width="1.5"/></svg></div>
-</div>
-<div class="pw-slide">
-<div><h1>Web applications built with Python and Django</h1><p>From company sites to custom dashboards, we build and deploy software that fits the way you work.</p><a class="pw-btn" href="{% url 'contact' %}">Discuss your project</a><a class="pw-ghost" href="{% url 'case_study' %}">See our work</a><div class="pw-facts"><div><b>5+</b>years in business service</div><div><b>12+</b>customers</div></div></div>
-<div class="pw-art"><span class="pw-chip">Python + Django</span><span class="pw-chip">Deployed</span><div class="pw-ed"><div class="pw-dots">models.py</div><code style="--d:0">class Project(models.Model):</code><code style="--d:1">    name = "Your business"</code><code style="--d:2">    secure = True</code><code style="--d:3">    def launch(self):</code><code style="--d:4">        return "Live"</code><div class="pw-bar2"><s></s></div></div><div class="pw-app"><div class="pw-url">● ● ●&nbsp; yourbusiness.com/dashboard</div><div class="pw-stats"><span>Orders</span><span>Customers</span><span>Reports</span></div><div class="pw-chart"><s style="height:35%;animation-delay:0.0s"></s><s style="height:55%;animation-delay:0.1s"></s><s style="height:45%;animation-delay:0.2s"></s><s style="height:70%;animation-delay:0.30000000000000004s"></s><s style="height:60%;animation-delay:0.4s"></s><s style="height:95%;animation-delay:0.5s"></s></div></div><div class="pw-live">✓ Deployed: your site is live</div></div>
-</div>
-<div class="pw-slide">
-<div><h1>Email campaigns that bring customers back</h1><p>We plan, design and send emails that keep your business in touch with the right people.</p><a class="pw-btn" href="{% url 'contact' %}">Plan a campaign</a><a class="pw-ghost" href="{% url 'case_study' %}">See our work</a><div class="pw-facts"><div><b>5+</b>years in business service</div><div><b>12+</b>customers</div></div></div>
-<div class="pw-art"><span class="pw-chip">New subscriber</span><span class="pw-chip">Campaign sent</span><svg class="pw-box" viewBox="0 0 400 400" width="100%" height="100%" role="img" aria-label="Envelope opening and sending emails"><ellipse cx="200" cy="344" rx="130" ry="10" fill="#dccfff"/><rect x="70" y="180" width="260" height="160" rx="16" fill="#4a24ad"/><path class="pw-back" d="M76 190L200 92l124 98z" fill="#5a30c4" stroke="#5a30c4" stroke-width="10" stroke-linejoin="round"/><g class="pw-fly" style="--x:-140px;--y:-90px;animation-delay:0s"><rect x="178" y="180" width="44" height="30" rx="5" fill="#fff" stroke="#6c3ce0" stroke-width="2"/><path d="M180 183l20 14 20-14" fill="none" stroke="#6c3ce0" stroke-width="2"/></g><g class="pw-fly" style="--x:145px;--y:-110px;animation-delay:0.2s"><rect x="178" y="180" width="44" height="30" rx="5" fill="#fff" stroke="#6c3ce0" stroke-width="2"/><path d="M180 183l20 14 20-14" fill="none" stroke="#6c3ce0" stroke-width="2"/></g><g class="pw-fly" style="--x:-135px;--y:40px;animation-delay:0.4s"><rect x="178" y="180" width="44" height="30" rx="5" fill="#fff" stroke="#6c3ce0" stroke-width="2"/><path d="M180 183l20 14 20-14" fill="none" stroke="#6c3ce0" stroke-width="2"/></g><g class="pw-letter"><rect x="96" y="190" width="208" height="140" rx="10" fill="#fff"/><circle cx="122" cy="218" r="11" fill="#ff8a7a"/><rect x="142" y="212" width="100" height="11" rx="5" fill="#2e1a47"/><rect x="112" y="244" width="176" height="9" rx="4" fill="#e4d8fb"/><rect x="112" y="262" width="150" height="9" rx="4" fill="#e4d8fb"/><rect x="112" y="282" width="80" height="22" rx="11" fill="#6c3ce0"/></g><path d="M70 190l130 90 130-90v134a16 16 0 0 1-16 16H86a16 16 0 0 1-16-16z" fill="#7c4dea"/><path d="M74 336l98-78q28-20 56 0l98 78q-6 4-12 4H86q-6 0-12-4z" fill="#8f66ee"/><path class="pw-front" d="M76 190l124 98 124-98z" fill="#9b78f0" stroke="#9b78f0" stroke-width="10" stroke-linejoin="round"/></svg></div>
-</div>
-</div>
-<div class="pw-tabs"><button class="pw-on"><b></b>Web design</button><button><b></b>Development</button><button><b></b>Email marketing</button></div>
-</div>
-</div>
-    <section id="about" class="about section">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
 
         <div class="row gy-4 align-items-center justify-content-between">
 
-          <div class="col-xl-5" data-aos="fade-up" data-aos-delay="200">
-            <span class="about-meta">MORE ABOUT US</span>
-            <h2 class="about-title" style="font-weight: 900;">Planway IT Mission, Vision & Value</h2>
-            <p class="about-description">We strive to enable our clients achieve more with excellent quality at great cost, making us their go-to company for their digital transformation.
-                <br><br>We envision as a top-notch software company having both products and services that empower businesses to grow faster while saving time and money for millions of stakeholders, and to make Bangladesh a highly desirable destination for outsourcing software development.</p>
+            <div class="col-xl-5" data-aos="fade-up" data-aos-delay="200">
+                <span class="about-meta">MORE ABOUT US</span>
+                <h2 class="about-title" style="font-weight: 900;">Planway IT Mission, Vision & Value</h2>
+                <p class="about-description">We strive to enable our clients achieve more with excellent quality at
+                    great cost, making us their go-to company for their digital transformation.
+                    <br><br>We envision as a top-notch software company having both products and services that empower
+                    businesses to grow faster while saving time and money for millions of stakeholders, and to make
+                    Bangladesh a highly desirable destination for outsourcing software development.</p>
 
-            <div class="row feature-list-wrapper">
-              <div class="col-md-6">
-                <ul class="feature-list">
-                  <li><i class="bi bi-check-circle-fill"></i> Taking Ownership</li>
-                  <li><i class="bi bi-check-circle-fill"></i> Honesty & Integrity</li>
-                  <li><i class="bi bi-check-circle-fill"></i> Openness & Respectfulness</li>
-                </ul>
-              </div>
-              <div class="col-md-6">
-                <ul class="feature-list">
-                  <li><i class="bi bi-check-circle-fill"></i> Self-criticism</li>
-                  <li><i class="bi bi-check-circle-fill"></i> Fun & Flexibility</li>
-                  <li><i class="bi bi-check-circle-fill"></i> Friendly Workstations</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="info-wrapper">
-              <div class="row gy-4">
-                <div class="col-lg-6">
-                  <div class="profile d-flex align-items-center gap-3">
-                    <img src="{% static 'assets/img/team/saif.jpg' %}" alt="CEO Profile" class="profile-image">
-                    <div>
-                      <h4 class="profile-name">Khandakar Abu Saif</h4>
-                      <p class="profile-position">CEO &amp; Founder</p>
+                <div class="row feature-list-wrapper">
+                    <div class="col-md-6">
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill"></i> Taking Ownership</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Honesty & Integrity</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Openness & Respectfulness</li>
+                        </ul>
                     </div>
-                  </div>
-                </div>
-                <div class="col-lg-6">
-                  <div class="contact-info d-flex align-items-center gap-2">
-                    <i class="bi bi-telephone-fill"></i>
-                    <div>
-                      <p class="contact-label">Call us anytime</p>
-                      <p class="contact-number">+880 1580-905792</p>
+                    <div class="col-md-6">
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill"></i> Self-criticism</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Fun & Flexibility</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Friendly Workstations</li>
+                        </ul>
                     </div>
-                  </div>
                 </div>
-              </div>
-            </div>
-          </div>
 
-          <div class="col-xl-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="image-wrapper">
-              <div class="images position-relative" data-aos="zoom-out" data-aos-delay="400">
-                <img src="{% static 'assets/img/about-5.webp' %}" alt="Business Meeting" class="img-fluid main-image rounded-4">
-                <img src="{% static 'assets/img/about-2.webp' %}" alt="Team Discussion" class="img-fluid small-image rounded-4">
-              </div>
-              <div class="experience-badge floating">
-                <h3>5+ <span>Years</span></h3>
-                <p>Of experience in business service</p>
-              </div>
+                <div class="info-wrapper">
+                    <div class="row gy-4">
+                        <div class="col-lg-6">
+                            <div class="profile d-flex align-items-center gap-3">
+                                <img src="{% static 'assets/img/team/saif.jpg' %}" alt="CEO Profile"
+                                     class="profile-image">
+                                <div>
+                                    <h4 class="profile-name">Khandakar Abu Saif</h4>
+                                    <p class="profile-position">CEO &amp; Founder</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="contact-info d-flex align-items-center gap-2">
+                                <i class="bi bi-telephone-fill"></i>
+                                <div>
+                                    <p class="contact-label">Call us anytime</p>
+                                    <p class="contact-number">+880 1580-905792</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
+
+            <div class="col-xl-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="image-wrapper">
+                    <div class="images position-relative" data-aos="zoom-out" data-aos-delay="400">
+                        <img src="{% static 'assets/img/about-5.webp' %}" alt="Business Meeting"
+                             class="img-fluid main-image rounded-4">
+                        <img src="{% static 'assets/img/about-2.webp' %}" alt="Team Discussion"
+                             class="img-fluid small-image rounded-4">
+                    </div>
+                    <div class="experience-badge floating">
+                        <h3>5+ <span>Years</span></h3>
+                        <p>Of experience in business service</p>
+                    </div>
+                </div>
+            </div>
         </div>
 
-      </div>
+    </div>
 
-    </section>
-    <section id="features" class="features section">
+</section>
+<section id="features" class="features section">
 
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
         <h2 style="font-weight: 900;">Here’s What we do best</h2>
         <p>Let’s Collaborate</p>
-      </div><!-- End Section Title -->
+    </div><!-- End Section Title -->
 
-      <div class="container">
+    <div class="container">
 
         <div class="d-flex justify-content-center">
-          <ul class="nav nav-tabs" data-aos="fade-up" data-aos-delay="100">
+            <ul class="nav nav-tabs" data-aos="fade-up" data-aos-delay="100">
 
-            <li class="nav-item">
-              <a class="nav-link active show" data-bs-toggle="tab" data-bs-target="#features-tab-2">
-                <h4>Web Application Development</h4>
-              </a><!-- End tab nav item -->
+                <li class="nav-item">
+                    <a class="nav-link active show" data-bs-toggle="tab" data-bs-target="#features-tab-2">
+                        <h4>Web Application Development</h4>
+                    </a><!-- End tab nav item -->
 
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" data-bs-toggle="tab" data-bs-target="#features-tab-3">
-                <h4>Mobile Application Development</h4>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" data-bs-toggle="tab" data-bs-target="#features-tab-4">
-                <h4>Email Marketing</h4>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" data-bs-toggle="tab" data-bs-target="#features-tab-1">
-                <h4>Staff Augmentation</h4>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" data-bs-toggle="tab" data-bs-target="#features-tab-5">
-                <h4>UI/UX Design</h4>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" data-bs-toggle="tab" data-bs-target="#features-tab-6">
-                <h4>AI, ML & IoT</h4>
-              </a>
-            </li>
-          </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="tab" data-bs-target="#features-tab-3">
+                        <h4>Mobile Application Development</h4>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="tab" data-bs-target="#features-tab-4">
+                        <h4>Email Marketing</h4>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="tab" data-bs-target="#features-tab-1">
+                        <h4>Staff Augmentation</h4>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="tab" data-bs-target="#features-tab-5">
+                        <h4>UI/UX Design</h4>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="tab" data-bs-target="#features-tab-6">
+                        <h4>AI, ML & IoT</h4>
+                    </a>
+                </li>
+            </ul>
         </div>
         <div class="tab-content" data-aos="fade-up" data-aos-delay="200">
-          <div class="tab-pane fade active show" id="features-tab-2">
-            <div class="row">
-              <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0 d-flex flex-column justify-content-center">
-                <h3 style="font-weight: 900;">Web Application Development</h3>
-                <p class="fst-italic">
-                  With over a decade of experience in web development, we are well-prepared to offer end-to-end web application development solutions. Opt for the perfect solution, and let us take your web application to the next level.
-                </p>
-                <ul>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>Custom Web Application Development</span></li>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>Front-end Development</span></li>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>Back-end Development</span></li>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>Legacy Web App Modernization</span></li>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>Cloud & Cyber Security</span></li>
-                </ul>
-              </div>
-              <div class="col-lg-6 order-1 order-lg-2 text-center">
-                <img src="{% static 'assets/img/hand-drawn-flat-design-api-illustration_23-2149365021.avif' %}" alt="" class="img-fluid">
-              </div>
+            <div class="tab-pane fade active show" id="features-tab-2">
+                <div class="row">
+                    <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0 d-flex flex-column justify-content-center">
+                        <h3 style="font-weight: 900;">Web Application Development</h3>
+                        <p class="fst-italic">
+                            With over a decade of experience in web development, we are well-prepared to offer
+                            end-to-end web application development solutions. Opt for the perfect solution, and let us
+                            take your web application to the next level.
+                        </p>
+                        <ul>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>Custom Web Application Development</span>
+                            </li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>Front-end Development</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>Back-end Development</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>Legacy Web App Modernization</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>Cloud & Cyber Security</span></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-6 order-1 order-lg-2 text-center">
+                        <img src="{% static 'assets/img/hand-drawn-flat-design-api-illustration_23-2149365021.avif' %}"
+                             alt="" class="img-fluid">
+                    </div>
+                </div>
             </div>
-          </div>
-          <div class="tab-pane fade" id="features-tab-3">
-            <div class="row">
-              <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0 d-flex flex-column justify-content-center">
-                <h3 style="font-weight: 900;">Mobile Application Development</h3>
-                <ul>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>Android App Development</span></li>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>iOS App Development</span></li>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>Cross-Platform Development</span></li>
-                </ul>
-                <p class="fst-italic">
-                    In recent times, mobile devices are taking over the places of web applications as most people have a
-                    smartphone. People are getting more comfortable with mobile apps. The number of people using mobile
-                    apps is increasing day by day. So is the need for custom mobile app development
-                </p>
-              </div>
-              <div class="col-lg-6 order-1 order-lg-2 text-center">
-                <img src="{% static 'assets/img/mobile-app-development-illustration-svg-download-png-11692216.webp' %}" alt="" class="img-fluid">
-              </div>
+            <div class="tab-pane fade" id="features-tab-3">
+                <div class="row">
+                    <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0 d-flex flex-column justify-content-center">
+                        <h3 style="font-weight: 900;">Mobile Application Development</h3>
+                        <ul>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>Android App Development</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>iOS App Development</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>Cross-Platform Development</span></li>
+                        </ul>
+                        <p class="fst-italic">
+                            In recent times, mobile devices are taking over the places of web applications as most
+                            people have a
+                            smartphone. People are getting more comfortable with mobile apps. The number of people using
+                            mobile
+                            apps is increasing day by day. So is the need for custom mobile app development
+                        </p>
+                    </div>
+                    <div class="col-lg-6 order-1 order-lg-2 text-center">
+                        <img src="{% static 'assets/img/mobile-app-development-illustration-svg-download-png-11692216.webp' %}"
+                             alt="" class="img-fluid">
+                    </div>
+                </div>
             </div>
-          </div>
-          <div class="tab-pane fade" id="features-tab-4">
-            <div class="row">
-              <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0 d-flex flex-column justify-content-center">
-                <h3 style="font-weight: 900;">Startup Services</h3>
-                <ul>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>Email Outreach software</span></li>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>Profile Picture for email address</span></li>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>Primary email address</span></li>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>Recovery email address</span></li>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>Domain - similar to the main domain</span></li>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>ESP (G Suite)</span></li>
-                </ul>
-                <p class="fst-italic">
-                    Free your sales team to focus on closing deals. With FindAnyLead LLC’s expert list-building team, we
-                    provide verified B2B prospect lists so your team can maximize efficiency and drive growth. Get
-                    started today and see the difference a dedicated team can make!
-                </p>
-              </div>
-              <div class="col-lg-6 order-1 order-lg-2 text-center">
-                <img src="{% static 'assets/img/email-campaign-concept-illustration_114360-1633.avif' %}" alt="" class="img-fluid">
-              </div>
+            <div class="tab-pane fade" id="features-tab-4">
+                <div class="row">
+                    <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0 d-flex flex-column justify-content-center">
+                        <h3 style="font-weight: 900;">Startup Services</h3>
+                        <ul>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>Email Outreach software</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>Profile Picture for email address</span>
+                            </li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>Primary email address</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>Recovery email address</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>Domain - similar to the main domain</span>
+                            </li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>ESP (G Suite)</span></li>
+                        </ul>
+                        <p class="fst-italic">
+                            Free your sales team to focus on closing deals. With FindAnyLead LLC’s expert list-building
+                            team, we
+                            provide verified B2B prospect lists so your team can maximize efficiency and drive growth.
+                            Get
+                            started today and see the difference a dedicated team can make!
+                        </p>
+                    </div>
+                    <div class="col-lg-6 order-1 order-lg-2 text-center">
+                        <img src="{% static 'assets/img/email-campaign-concept-illustration_114360-1633.avif' %}" alt=""
+                             class="img-fluid">
+                    </div>
+                </div>
             </div>
-          </div>
-          <div class="tab-pane fade" id="features-tab-1">
-            <div class="row">
-              <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0 d-flex flex-column justify-content-center">
-                <h3 style="font-weight: 900;">Staff Augmentation</h3>
-                <p class="fst-italic">
-                 Need to scale your team quickly and efficiently? Our staff augmentation services have you covered. We provide skilled developers and designers who seamlessly integrate with your existing team, helping you meet your project goals without the hassle of long hiring processes. It’s the flexible solution your business needs to thrive.
-                </p>
-                <ul>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>Hire Developers</span></li>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>Dedicated Team</span></li>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>Team Augmentation</span></li>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>Flexible Co-operation</span></li>
-                </ul>
-              </div>
-              <div class="col-lg-6 order-1 order-lg-2 text-center">
-                <img src="{% static 'assets/img/features-illustration-1.webp' %}" alt="" class="img-fluid">
-              </div>
+            <div class="tab-pane fade" id="features-tab-1">
+                <div class="row">
+                    <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0 d-flex flex-column justify-content-center">
+                        <h3 style="font-weight: 900;">Staff Augmentation</h3>
+                        <p class="fst-italic">
+                            Need to scale your team quickly and efficiently? Our staff augmentation services have you
+                            covered. We provide skilled developers and designers who seamlessly integrate with your
+                            existing team, helping you meet your project goals without the hassle of long hiring
+                            processes. It’s the flexible solution your business needs to thrive.
+                        </p>
+                        <ul>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>Hire Developers</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>Dedicated Team</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>Team Augmentation</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>Flexible Co-operation</span></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-6 order-1 order-lg-2 text-center">
+                        <img src="{% static 'assets/img/features-illustration-1.webp' %}" alt="" class="img-fluid">
+                    </div>
+                </div>
             </div>
-          </div>
-          <div class="tab-pane fade" id="features-tab-5">
-            <div class="row">
-              <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0 d-flex flex-column justify-content-center">
-                <h3 style="font-weight: 900;">UI/UX Design</h3>
-                <ul>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>Android App Development</span></li>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>iOS App Development</span></li>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>Cross-Platform Development</span></li>
-                </ul>
-                <p class="fst-italic">
-                 We provide a fully responsive website where designed and developed to automatically adjust its layout, content, and design elements viewing.
-                </p>
-              </div>
-              <div class="col-lg-6 order-1 order-lg-2 text-center">
-                <img src="{% static 'assets/img/UX_Designer_Image4_50305cb6b8.webp' %}" alt="" class="img-fluid">
-              </div>
+            <div class="tab-pane fade" id="features-tab-5">
+                <div class="row">
+                    <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0 d-flex flex-column justify-content-center">
+                        <h3 style="font-weight: 900;">UI/UX Design</h3>
+                        <ul>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>Android App Development</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>iOS App Development</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>Cross-Platform Development</span></li>
+                        </ul>
+                        <p class="fst-italic">
+                            We provide a fully responsive website where designed and developed to automatically adjust
+                            its layout, content, and design elements viewing.
+                        </p>
+                    </div>
+                    <div class="col-lg-6 order-1 order-lg-2 text-center">
+                        <img src="{% static 'assets/img/UX_Designer_Image4_50305cb6b8.webp' %}" alt=""
+                             class="img-fluid">
+                    </div>
+                </div>
             </div>
-          </div>
-          <div class="tab-pane fade" id="features-tab-6">
-            <div class="row">
-              <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0 d-flex flex-column justify-content-center">
-                <h3 style="font-weight: 900;">AI, ML & IoT Development</h3>
-                <ul>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>AI Integration</span></li>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>AI Chatbot Development</span></li>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>AI and ML Software and Application Development</span></li>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>Advanced Analytics Solutions</span></li>
-                  <li><i class="bi bi-check-circle-fill"></i> <span>Robotics Process Automation</span></li>
-                </ul>
-                <p class="fst-italic">
-                  Incorporate AI, ML, and IoT into your projects effortlessly with our development services. We’re dedicated to creating solutions that harness data, learn from it, and enable seamless communication between devices.”
-                </p>
-              </div>
-              <div class="col-lg-6 order-1 order-lg-2 text-center">
-                <img src="{% static 'assets/img/Artificial-intelligence-Illustration.jpg' %}" alt="" class="img-fluid">
-              </div>
+            <div class="tab-pane fade" id="features-tab-6">
+                <div class="row">
+                    <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0 d-flex flex-column justify-content-center">
+                        <h3 style="font-weight: 900;">AI, ML & IoT Development</h3>
+                        <ul>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>AI Integration</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>AI Chatbot Development</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>AI and ML Software and Application Development</span>
+                            </li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>Advanced Analytics Solutions</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span>Robotics Process Automation</span></li>
+                        </ul>
+                        <p class="fst-italic">
+                            Incorporate AI, ML, and IoT into your projects effortlessly with our development services.
+                            We’re dedicated to creating solutions that harness data, learn from it, and enable seamless
+                            communication between devices.”
+                        </p>
+                    </div>
+                    <div class="col-lg-6 order-1 order-lg-2 text-center">
+                        <img src="{% static 'assets/img/Artificial-intelligence-Illustration.jpg' %}" alt=""
+                             class="img-fluid">
+                    </div>
+                </div>
             </div>
-          </div>
         </div>
-      </div>
+    </div>
 
-    </section>
-    <section id="features-cards" class="features-cards section">
+</section>
+<section id="features-cards" class="features-cards section">
 
-      <div class="container">
+    <div class="container">
+        <div id="pw-features">
+  <div class="pw-grid">
+    <div class="pw-fc pw-g" data-aos="fade-up" data-aos-delay="0"><div class="pw-demo" aria-hidden="true"><span class="l">Your weekly offer</span><span class="l hi">✨ 20% off ends tonight</span></div><h3>Smart subject suggestions</h3><p>Get AI-generated subject lines that match your email content and catch attention.</p></div>
+    <div class="pw-fc pw-o" data-aos="fade-up" data-aos-delay="100"><div class="pw-demo" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="l">Your logo here</span></div><h3>Always on-brand</h3><p>Set your logo, colours and business details once, and apply them to every email.</p></div>
+    <div class="pw-fc pw-b" data-aos="fade-up" data-aos-delay="200"><div class="pw-demo" aria-hidden="true"><span class="cal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><h3>Email scheduling</h3><p>Plan campaigns ahead and send them when they matter, from product drops to limited offers.</p></div>
+    <div class="pw-fc pw-r" data-aos="fade-up" data-aos-delay="300"><div class="pw-demo" aria-hidden="true"><span class="chat">Bought in the last 30 days</span><span class="ppl"><i></i><i></i><i></i><i></i></span></div><h3>AI-powered segmentation</h3><p>Describe the contacts you want to reach and get a ready-made group based on details and activity.</p></div>
+  </div>
+</div>
+    </div>
 
-        <div class="row gy-4">
-            <div class="col-xl-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
-            <div class="feature-box green">
-              <i class="bi bi-sunrise"></i>
-              <h4>Smart subject suggestions</h4>
-              <p>Boost open rates with AI-generated subject lines that match your email content and grab attention instantly. Start for free</p>
-            </div>
-          </div>
+</section>
+<section id="features-2" class="features-2 section">
 
-          <div class="col-xl-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
-            <div class="feature-box orange">
-              <i class="bi bi-award"></i>
-              <h4>Always on-brand</h4>
-              <p>Set your logo, colors, and enter your business information once. This is then automatically applied to all emails.</p>
-            </div>
-          </div><!-- End Feature Borx-->
-
-          <div class="col-xl-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
-            <div class="feature-box blue">
-              <i class="bi bi-patch-check"></i>
-              <h4>Email scheduling</h4>
-              <p>Plan your campaigns in advance and send emails exactly when they matter – for product drops, announcements, or time-sensitive offers.</p>
-            </div>
-          </div><!-- End Feature Borx-->
-
-          <div class="col-xl-3 col-md-6" data-aos="zoom-in" data-aos-delay="400">
-            <div class="feature-box red">
-              <i class="bi bi-shield-check"></i>
-              <h4>AI-powered segmentation</h4>
-              <p>Chat with AI to describe the contacts you want to reach and get a ready-made group based on their details and activity.</p>
-            </div>
-          </div><!-- End Feature Borx-->
-
-        </div>
-
-      </div>
-
-    </section>
-    <section id="features-2" class="features-2 section">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
 
         <div class="row align-items-center">
 
-          <div class="col-lg-4">
+            <div class="col-lg-4">
 
-            <div class="feature-item text-end mb-5" data-aos="fade-right" data-aos-delay="200">
-              <div class="d-flex align-items-center justify-content-end gap-4">
-                <div class="feature-content">
-                  <h3 style="font-weight: 900;">LEARNING & SHARING</h3>
-                  <p>At Technext we embrace a culture of continuous learning and share the power of knowledge to promote personal growth and innovation.</p>
-                </div>
-                <div class="feature-icon flex-shrink-0">
-                    <img src="{% static 'assets/img/icon/mindset-150x150.webp' %}" alt="" class="img-fluid" style="height:42px;">
-<!--                  <i class="bi bi-display"></i>-->
-                </div>
-              </div>
-            </div><!-- End .feature-item -->
+                <div class="feature-item text-end mb-5" data-aos="fade-right" data-aos-delay="200">
+                    <div class="d-flex align-items-center justify-content-end gap-4">
+                        <div class="feature-content">
+                            <h3 style="font-weight: 900;">LEARNING & SHARING</h3>
+                            <p>At Technext we embrace a culture of continuous learning and share the power of knowledge
+                                to promote personal growth and innovation.</p>
+                        </div>
+                        <div class="feature-icon flex-shrink-0">
+                            <img src="{% static 'assets/img/icon/mindset-150x150.webp' %}" alt="" class="img-fluid"
+                                 style="height:42px;">
+                            <!--                  <i class="bi bi-display"></i>-->
+                        </div>
+                    </div>
+                </div><!-- End .feature-item -->
 
-            <div class="feature-item text-end mb-5" data-aos="fade-right" data-aos-delay="300">
-              <div class="d-flex align-items-center justify-content-end gap-4">
-                <div class="feature-content">
-                  <h3 style="font-weight: 900;">TEAMWORK & empathy</h3>
-                  <p>We encourage our team to communicate openly, support each other, and leverage each other’s strengths to deliver exceptional results.</p>
-                </div>
-                <div class="feature-icon flex-shrink-0">
-                  <img src="{% static 'assets/img/icon/support-150x150.webp' %}" alt="" class="img-fluid" style="height:42px;">
-                </div>
-              </div>
-            </div><!-- End .feature-item -->
+                <div class="feature-item text-end mb-5" data-aos="fade-right" data-aos-delay="300">
+                    <div class="d-flex align-items-center justify-content-end gap-4">
+                        <div class="feature-content">
+                            <h3 style="font-weight: 900;">TEAMWORK & empathy</h3>
+                            <p>We encourage our team to communicate openly, support each other, and leverage each
+                                other’s strengths to deliver exceptional results.</p>
+                        </div>
+                        <div class="feature-icon flex-shrink-0">
+                            <img src="{% static 'assets/img/icon/support-150x150.webp' %}" alt="" class="img-fluid"
+                                 style="height:42px;">
+                        </div>
+                    </div>
+                </div><!-- End .feature-item -->
 
-            <div class="feature-item text-end" data-aos="fade-right" data-aos-delay="400">
-              <div class="d-flex align-items-center justify-content-end gap-4">
-                <div class="feature-content">
-                  <h3 style="font-weight: 900;">Customer First</h3>
-                  <p>We strive for excellence in everything we do and are dedicated to achieving outstanding results to meet the needs of our clients.</p>
-                </div>
-                <div class="feature-icon flex-shrink-0">
-                  <img src="{% static 'assets/img/icon/badge-150x150.webp' %}" alt="" class="img-fluid" style="height:42px;">
-                </div>
-              </div>
-            </div><!-- End .feature-item -->
+                <div class="feature-item text-end" data-aos="fade-right" data-aos-delay="400">
+                    <div class="d-flex align-items-center justify-content-end gap-4">
+                        <div class="feature-content">
+                            <h3 style="font-weight: 900;">Customer First</h3>
+                            <p>We strive for excellence in everything we do and are dedicated to achieving outstanding
+                                results to meet the needs of our clients.</p>
+                        </div>
+                        <div class="feature-icon flex-shrink-0">
+                            <img src="{% static 'assets/img/icon/badge-150x150.webp' %}" alt="" class="img-fluid"
+                                 style="height:42px;">
+                        </div>
+                    </div>
+                </div><!-- End .feature-item -->
 
-          </div>
-
-          <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="200">
-            <div class="phone-mockup text-center">
-              <img src="{% static 'assets/img/phone-app-screen.webp' %}" alt="Phone Mockup" class="img-fluid">
             </div>
-          </div><!-- End Phone Mockup -->
 
-          <div class="col-lg-4">
+            <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="200">
+                <div class="phone-mockup text-center">
+                    <img src="{% static 'assets/img/phone-app-screen.webp' %}" alt="Phone Mockup" class="img-fluid">
+                </div>
+            </div><!-- End Phone Mockup -->
 
-            <div class="feature-item mb-5" data-aos="fade-left" data-aos-delay="200">
-              <div class="d-flex align-items-center gap-4">
-                <div class="feature-icon flex-shrink-0">
-                  <img src="{% static 'assets/img/icon/discipline-150x150.webp' %}" alt="" class="img-fluid" style="height:42px;">
-                </div>
-                <div class="feature-content">
-                  <h3 style="font-weight: 900;">DISCIPLINE & Delivery</h3>
-                  <p>We maintain a culture of discipline, rigor, and accountability and uphold the highest standards of professionalism and ethical conduct.</p>
-                </div>
-              </div>
-            </div><!-- End .feature-item -->
+            <div class="col-lg-4">
 
-            <div class="feature-item mb-5" data-aos="fade-left" data-aos-delay="300">
-              <div class="d-flex align-items-center gap-4">
-                <div class="feature-icon flex-shrink-0">
-                  <img src="{% static 'assets/img/icon/e2d133ae-9c7c-41eb-b7ff-519503ba59de.png' %}" alt="" class="img-fluid" style="height:42px;">
-                </div>
-                <div class="feature-content">
-                  <h3 style="font-weight: 900;">Fully Responsive</h3>
-                  <p>We provide a fully responsive website where designed and developed to automatically adjust its layout, content, and design elements viewing.
-<!--                      and interaction experience across a wide range of devices and screen sizes.-->
-                  </p>
-                </div>
-              </div>
-            </div><!-- End .feature-item -->
+                <div class="feature-item mb-5" data-aos="fade-left" data-aos-delay="200">
+                    <div class="d-flex align-items-center gap-4">
+                        <div class="feature-icon flex-shrink-0">
+                            <img src="{% static 'assets/img/icon/discipline-150x150.webp' %}" alt="" class="img-fluid"
+                                 style="height:42px;">
+                        </div>
+                        <div class="feature-content">
+                            <h3 style="font-weight: 900;">DISCIPLINE & Delivery</h3>
+                            <p>We maintain a culture of discipline, rigor, and accountability and uphold the highest
+                                standards of professionalism and ethical conduct.</p>
+                        </div>
+                    </div>
+                </div><!-- End .feature-item -->
 
-            <div class="feature-item" data-aos="fade-left" data-aos-delay="400">
-              <div class="d-flex align-items-center gap-4">
-                <div class="feature-icon flex-shrink-0">
-                  <img src="{% static 'assets/img/icon/illustration-of-website-icon-free-vector.jpg' %}" alt="" class="img-fluid" style="height:42px;">
-                </div>
-                <div class="feature-content">
-                  <h3 style="font-weight: 900;">Browser Compatibility</h3>
-                  <p>Nullam dictum felis eu pede mollis pretium integer tincidunt cras dapibus vivamus elementum semper nisi aenean vulputate.</p>
-                </div>
-              </div>
-            </div><!-- End .feature-item -->
+                <div class="feature-item mb-5" data-aos="fade-left" data-aos-delay="300">
+                    <div class="d-flex align-items-center gap-4">
+                        <div class="feature-icon flex-shrink-0">
+                            <img src="{% static 'assets/img/icon/e2d133ae-9c7c-41eb-b7ff-519503ba59de.png' %}" alt=""
+                                 class="img-fluid" style="height:42px;">
+                        </div>
+                        <div class="feature-content">
+                            <h3 style="font-weight: 900;">Fully Responsive</h3>
+                            <p>We provide a fully responsive website where designed and developed to automatically
+                                adjust its layout, content, and design elements viewing.
+                                <!--                      and interaction experience across a wide range of devices and screen sizes.-->
+                            </p>
+                        </div>
+                    </div>
+                </div><!-- End .feature-item -->
 
-          </div>
+                <div class="feature-item" data-aos="fade-left" data-aos-delay="400">
+                    <div class="d-flex align-items-center gap-4">
+                        <div class="feature-icon flex-shrink-0">
+                            <img src="{% static 'assets/img/icon/illustration-of-website-icon-free-vector.jpg' %}"
+                                 alt="" class="img-fluid" style="height:42px;">
+                        </div>
+                        <div class="feature-content">
+                            <h3 style="font-weight: 900;">Browser Compatibility</h3>
+                            <p>Nullam dictum felis eu pede mollis pretium integer tincidunt cras dapibus vivamus
+                                elementum semper nisi aenean vulputate.</p>
+                        </div>
+                    </div>
+                </div><!-- End .feature-item -->
+
+            </div>
         </div>
 
-      </div>
+    </div>
 
-    </section>
-    <section id="testimonials" class="testimonials section light-background">
-
-        <div class="container section-title" data-aos="fade-up">
-        <h2>Testimonials</h2>
-        <p>Outstanding Reviews How We Exceed Expectations!</p>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="row g-5">
-          <div class="row gy-4 mt-5" data-aos="zoom-out">
-
-                <div class="col-lg-3">
-                    <img src="{% static 'New folder/assets/img/client/fembula.jpg' %}" alt="" style="width: 150px;">
-                </div>
-                <div class="col-lg-3">
-                     <img src="{% static 'New folder/assets/img/client/tripx.jpg' %}" alt="" style="width: 150px;">
-                </div>
-                <div class="col-lg-3">
-                   <img src="{% static 'New folder/assets/img/client/tazree_logo.png' %}" alt="" style="width: 150px;">
-                </div>
-                <div class="col-lg-3">
-                    <img src="{% static 'New folder/assets/img/client/learner_schhol.png' %}" alt="" style="width: 200px;">
-                </div>
-
-            </div>
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <div class="testimonial-item">
-              <img src="{% static 'assets/img/client/1.jpg' %}" class="testimonial-img" alt="">
-              <h3>Papito Hatashi</h3>
-              <h4>Ceo &amp; Founder</h4>
-              <div class="stars">
-                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-              </div>
-              <p>
-                <i class="bi bi-quote quote-icon-left"></i>
-                <span> Your booking service application in Malaysia. We combine all barbers, MakeUp Artists , Beautician (experties in Hairstyling & Facial Treatment) Just in one single tap, you will get your booking as easy as peasy.</span>
-                <i class="bi bi-quote quote-icon-right"></i>
-              </p>
-            </div>
-          </div>
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-            <div class="testimonial-item">
-              <img src="{% static 'assets/img/client/2.jpg' %}" class="testimonial-img" alt="">
-              <h3>Imam Hossain</h3>
-              <h4>Chairmen</h4>
-              <div class="stars">
-                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-              </div>
-              <p>
-                <i class="bi bi-quote quote-icon-left"></i>
-                <span>Vive – It’s such a short and beautiful word, but in Latin it’s got a big meaning; ‘to have life’. We’ve created living and breathing brands for over 20 years. Through creative partnership with our clients, Vive Group fuses strategy with cutting-edge creative to engage audiences across all touch-points, from traditional to social to experiential. It’s what we call ‘Place Branding and Communications’.</span>
-                <i class="bi bi-quote quote-icon-right"></i>
-              </p>
-            </div>
-          </div>
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="testimonial-item">
-              <img src="{% static 'assets/img/client/3.PNG' %}" class="testimonial-img" alt="">
-              <h3>Md. Abdur Rouf</h3>
-              <h4>Founder & CEO</h4>
-              <div class="stars">
-                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-              </div>
-              <p>
-                <i class="bi bi-quote quote-icon-left"></i>
-                <span>This Company created an e-commerce site with the tools to make our business a success, with innovative ideas we feel that our site has unique elements that make us stand out from the crowd.</span>
-                <span>This Company created an e-commerce site with the tools to make our business a success, with innovative ideas we feel that our site has unique elements that make us stand out from the crowd.</span>
-                <i class="bi bi-quote quote-icon-right"></i>
-              </p>
-            </div>
-          </div>
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
-            <div class="testimonial-item">
-              <img src="{% static 'assets/img/client/4.jpg' %}" class="testimonial-img" alt="">
-              <h3>Saiful Iqram</h3>
-              <h4>Founder & CEO</h4>
-              <div class="stars">
-                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-              </div>
-              <p>
-                <i class="bi bi-quote quote-icon-left"></i>
-                <span>Fugiat enim eram quae cillum dolore dolor amet nulla culpa multos export minim fugiat minim velit minim dolor enim duis veniam ipsum anim magna sunt elit fore quem dolore labore illum veniam.</span>
-                <i class="bi bi-quote quote-icon-right"></i>
-              </p>
-            </div>
-          </div>
+</section>
+<section id="testimonials" class="pw-tm section">
+    <div class="container">
+        <div class="pw-head" data-aos="fade-up">
+            <h2>Testimonials</h2>
+            <p>Outstanding Reviews How We Exceed Expectations!</p>
         </div>
-      </div>
+        <div class="pw-logos" data-aos="fade-up">
+            <div class="pw-track">
+                <div><img src="{% static 'assets/img/image/img/client/fembula.jpg' %}" alt="Fembula"></div>
+                <div><img src="{% static 'assets/img/image/img/client/tripx.jpg' %}" alt="TripX"></div>
+                <div><img src="{% static 'assets/img/image/img/client/tazree_logo.png' %}" alt="Tazree"></div>
+                <div><img src="{% static 'assets/img/image/img/client/learner_schhol.png' %}" alt="Learner School"></div>
+                <div aria-hidden="true"><img src="{% static 'assets/img/image/img/client/fembula.jpg' %}" alt="Fembula"></div>
+                <div aria-hidden="true"><img src="{% static 'assets/img/image/img/client/tripx.jpg' %}" alt="TripX"></div>
+                <div aria-hidden="true"><img src="{% static 'assets/img/image/img/client/tazree_logo.png' %}" alt="Tazree"></div>
+                <div aria-hidden="true"><img src="{% static 'assets/img/image/img/client/learner_schhol.png' %}" alt="Learner School"></div>
+            </div>
+        </div>
+        <div class="pw-cards">
+            <figure class="pw-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="pw-person">
+                    <div class="pw-ava"><img src="{% static 'assets/img/client/1.jpg' %}" alt="Papito Hatashi"></div>
+                    <h3>Papito Hatashi</h3>
+                    <span class="pw-role">CEO &amp; Founder</span>
+                    <div class="pw-stars" aria-label="5 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+                </div>
+                <blockquote>“Your booking service application in Malaysia. We combine all barbers, MakeUp Artists , Beautician (experties in Hairstyling & Facial Treatment) Just in one single tap, you will get your booking as easy as peasy.”</blockquote>
+            </figure>
+            <figure class="pw-card pw-o" data-aos="fade-up" data-aos-delay="100">
+                <div class="pw-person">
+                    <div class="pw-ava"><img src="{% static 'assets/img/client/2.jpg' %}" alt="Imam Hossain"></div>
+                    <h3>Imam Hossain</h3>
+                    <span class="pw-role">Chairman</span>
+                    <div class="pw-stars" aria-label="5 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+                </div>
+                <blockquote>“Vive – It’s such a short and beautiful word, but in Latin it’s got a big meaning; ‘to have life’. We’ve created living and breathing brands for over 20 years. Through creative partnership with our clients, Vive Group fuses strategy with cutting-edge creative to engage audiences across all touch-points, from traditional to social to experiential. It’s what we call ‘Place Branding and Communications’.”</blockquote>
+            </figure>
+            <figure class="pw-card pw-b" data-aos="fade-up" data-aos-delay="200">
+                <div class="pw-person">
+                    <div class="pw-ava"><img src="{% static 'assets/img/client/3.PNG' %}" alt="Md. Abdur Rouf"></div>
+                    <h3>Md. Abdur Rouf</h3>
+                    <span class="pw-role">Founder &amp; CEO</span>
+                    <div class="pw-stars" aria-label="5 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+                </div>
+                <blockquote>“This Company created an e-commerce site with the tools to make our business a success, with innovative ideas we feel that our site has unique elements that make us stand out from the crowd.”</blockquote>
+            </figure>
+            <figure class="pw-card pw-b" data-aos="fade-up" data-aos-delay="200">
+                <div class="pw-person">
+                    <div class="pw-ava"><img src="{% static 'assets/img/client/4.jpg' %}" alt="Md. Abdur Rouf"></div>
+                    <h3>Saiful Iqram</h3>
+                    <span class="pw-role">Founder & CEO</span>
+                    <div class="pw-stars" aria-label="5 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+                </div>
+                <blockquote>“This Company created an e-commerce site with the tools to make our business a success, with innovative ideas we feel that our site has unique elements that make us stand out from the crowd.”</blockquote>
+            </figure>
 
-    </section>
-    <section id="stats" class="light-background stats section">
-        <div class="container section-title" data-aos="fade-up">
-            <h2 style="font-weight: 900;">Support History</h2>
-<!--            <p>Outstanding Reviews How We Exceed Expectations!</p>-->
-        </div><!-- End Section Title -->
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+
+        </div>
+    </div>
+</section>
+<section id="stats" class="light-background stats section">
+    <div class="container section-title" data-aos="fade-up">
+        <h2 style="font-weight: 900;">Support History</h2>
+        <!--            <p>Outstanding Reviews How We Exceed Expectations!</p>-->
+    </div><!-- End Section Title -->
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
 
         <div class="row gy-4">
 
-          <div class="col-lg-3 col-md-6">
-            <div class="stats-item text-center w-100 h-100">
-              <span data-purecounter-start="0" data-purecounter-end="25" data-purecounter-duration="1" class="purecounter"></span>
-              <p>Clients</p>
-            </div>
-          </div><!-- End Stats Item -->
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-item text-center w-100 h-100">
+                    <span data-purecounter-start="0" data-purecounter-end="25" data-purecounter-duration="1"
+                          class="purecounter"></span>
+                    <p>Clients</p>
+                </div>
+            </div><!-- End Stats Item -->
 
-          <div class="col-lg-3 col-md-6">
-            <div class="stats-item text-center w-100 h-100">
-              <span data-purecounter-start="0" data-purecounter-end="52" data-purecounter-duration="1" class="purecounter"></span>
-              <p>Projects</p>
-            </div>
-          </div><!-- End Stats Item -->
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-item text-center w-100 h-100">
+                    <span data-purecounter-start="0" data-purecounter-end="52" data-purecounter-duration="1"
+                          class="purecounter"></span>
+                    <p>Projects</p>
+                </div>
+            </div><!-- End Stats Item -->
 
-          <div class="col-lg-3 col-md-6">
-            <div class="stats-item text-center w-100 h-100">
-              <span data-purecounter-start="0" data-purecounter-end="1453" data-purecounter-duration="1" class="purecounter"></span>
-              <p>Hours Of Support</p>
-            </div>
-          </div><!-- End Stats Item -->
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-item text-center w-100 h-100">
+                    <span data-purecounter-start="0" data-purecounter-end="1453" data-purecounter-duration="1"
+                          class="purecounter"></span>
+                    <p>Hours Of Support</p>
+                </div>
+            </div><!-- End Stats Item -->
 
-          <div class="col-lg-3 col-md-6">
-            <div class="stats-item text-center w-100 h-100">
-              <span data-purecounter-start="0" data-purecounter-end="12" data-purecounter-duration="1" class="purecounter"></span>
-              <p>Workers</p>
-            </div>
-          </div><!-- End Stats Item -->
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-item text-center w-100 h-100">
+                    <span data-purecounter-start="0" data-purecounter-end="12" data-purecounter-duration="1"
+                          class="purecounter"></span>
+                    <p>Workers</p>
+                </div>
+            </div><!-- End Stats Item -->
 
         </div>
 
-      </div>
+    </div>
 
-    </section>
-    <div>
-<!--    <section id="services" class="services section light-background">-->
-<!--        <div class="container-fluid">-->
-<!--            <div class="col-lg-12">-->
-<!--                <img src="{% static 'assets/img/image/banner.webp' %}" style="width:100%;height:200px;" class="img-fluid" alt="Responsive image">-->
-<!--            </div>-->
-<!--        </div>-->
-<!--    </section>-->
-<!--    <section id="services" class="services section light-background">-->
+</section>
+<div>
+    <!--    <section id="services" class="services section light-background">-->
+    <!--        <div class="container-fluid">-->
+    <!--            <div class="col-lg-12">-->
+    <!--                <img src="{% static 'assets/img/image/banner.webp' %}" style="width:100%;height:200px;" class="img-fluid" alt="Responsive image">-->
+    <!--            </div>-->
+    <!--        </div>-->
+    <!--    </section>-->
+    <!--    <section id="services" class="services section light-background">-->
 
-<!--      &lt;!&ndash; Section Title &ndash;&gt;-->
-<!--      <div class="container section-title" data-aos="fade-up">-->
-<!--        <h2>Services</h2>-->
-<!--        <p>Development services tailored to grow your business.At Technext, we prioritize building lasting business relationships and assisting in growing your brand, not just delivering a product. Our comprehensive service offerings will enable you to achieve your business goals, smoothly</p>-->
-<!--      </div>&lt;!&ndash; End Section Title &ndash;&gt;-->
-<!--      <div class="container" data-aos="fade-up" data-aos-delay="100">-->
-<!--        <div class="row g-4">-->
-<!--          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">-->
-<!--            <div class="service-card d-flex">-->
-<!--              <div class="icon flex-shrink-0">-->
-<!--                <i class="bi bi-clipboard-data"></i>-->
-<!--              </div>-->
-<!--              <div>-->
-<!--                <h3>Staff Augmentation</h3>-->
-<!--                <p>Need to scale your team quickly and efficiently? Our staff augmentation services have you covered. We provide skilled developers and designers who seamlessly integrate with your existing team, helping you meet your project goals without the hassle of long hiring processes</p>-->
-<!--                <a href="service-details.html" class="read-more">Read More <i class="bi bi-arrow-right"></i></a>-->
-<!--              </div>-->
-<!--            </div>-->
-<!--          </div>&lt;!&ndash; End Service Card &ndash;&gt;-->
-<!--          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">-->
-<!--            <div class="service-card d-flex">-->
-<!--              <div class="icon flex-shrink-0">-->
-<!--                <i class="bi bi-pc-display"></i>-->
-<!--              </div>-->
-<!--              <div>-->
-<!--                <h3>Web App Development</h3>-->
-<!--                <p>Transform ideas into powerful digital experiences. We craft web applications with clean architecture, intuitive interfaces, and cloud-ready infrastructure to deliver secure, high-performance, and scalable solutions tailored to your goals.</p>-->
-<!--                <a href="service-details.html" class="read-more">Read More <i class="bi bi-arrow-right"></i></a>-->
-<!--              </div>-->
-<!--            </div>-->
-<!--          </div>&lt;!&ndash; End Service Card &ndash;&gt;-->
-<!--          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">-->
-<!--            <div class="service-card d-flex">-->
-<!--              <div class="icon flex-shrink-0">-->
-<!--                <i class="bi bi-pc-display"></i>-->
-<!--              </div>-->
-<!--              <div>-->
-<!--                <h3>Mobile Application Development</h3>-->
-<!--                <p>Bring your mobile product to life with clarity and purpose. We build apps that solve real problems, support your roadmap, and scale effortlessly—whether you’re launching an MVP or expanding an established platform.</p>-->
-<!--                <a href="service-details.html" class="read-more">Read More <i class="bi bi-arrow-right"></i></a>-->
-<!--              </div>-->
-<!--            </div>-->
-<!--          </div>&lt;!&ndash; End Service Card &ndash;&gt;-->
-<!--          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">-->
-<!--            <div class="service-card d-flex">-->
-<!--              <div class="icon flex-shrink-0">-->
-<!--                <i class="bi bi-gear"></i>-->
-<!--              </div>-->
-<!--              <div>-->
-<!--                <h3>AI, ML & IoT Development</h3>-->
-<!--                <p>Turn data into action with intelligent automation and connected devices built for performance and scalability. Our team builds secure, enterprise-grade AI, ML, and IoT ecosystems that improve efficiency, reduce costs, and enable data-driven decision-making</p>-->
-<!--                <a href="service-details.html" class="read-more">Read More <i class="bi bi-arrow-right"></i></a>-->
-<!--              </div>-->
-<!--            </div>-->
-<!--          </div>&lt;!&ndash; End Service Card &ndash;&gt;-->
-<!--        </div>-->
-<!--      </div>-->
-<!--    </section>-->
-<!--    <section class="faq-9 faq section light-background" id="faq">-->
+    <!--      &lt;!&ndash; Section Title &ndash;&gt;-->
+    <!--      <div class="container section-title" data-aos="fade-up">-->
+    <!--        <h2>Services</h2>-->
+    <!--        <p>Development services tailored to grow your business.At Technext, we prioritize building lasting business relationships and assisting in growing your brand, not just delivering a product. Our comprehensive service offerings will enable you to achieve your business goals, smoothly</p>-->
+    <!--      </div>&lt;!&ndash; End Section Title &ndash;&gt;-->
+    <!--      <div class="container" data-aos="fade-up" data-aos-delay="100">-->
+    <!--        <div class="row g-4">-->
+    <!--          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">-->
+    <!--            <div class="service-card d-flex">-->
+    <!--              <div class="icon flex-shrink-0">-->
+    <!--                <i class="bi bi-clipboard-data"></i>-->
+    <!--              </div>-->
+    <!--              <div>-->
+    <!--                <h3>Staff Augmentation</h3>-->
+    <!--                <p>Need to scale your team quickly and efficiently? Our staff augmentation services have you covered. We provide skilled developers and designers who seamlessly integrate with your existing team, helping you meet your project goals without the hassle of long hiring processes</p>-->
+    <!--                <a href="service-details.html" class="read-more">Read More <i class="bi bi-arrow-right"></i></a>-->
+    <!--              </div>-->
+    <!--            </div>-->
+    <!--          </div>&lt;!&ndash; End Service Card &ndash;&gt;-->
+    <!--          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">-->
+    <!--            <div class="service-card d-flex">-->
+    <!--              <div class="icon flex-shrink-0">-->
+    <!--                <i class="bi bi-pc-display"></i>-->
+    <!--              </div>-->
+    <!--              <div>-->
+    <!--                <h3>Web App Development</h3>-->
+    <!--                <p>Transform ideas into powerful digital experiences. We craft web applications with clean architecture, intuitive interfaces, and cloud-ready infrastructure to deliver secure, high-performance, and scalable solutions tailored to your goals.</p>-->
+    <!--                <a href="service-details.html" class="read-more">Read More <i class="bi bi-arrow-right"></i></a>-->
+    <!--              </div>-->
+    <!--            </div>-->
+    <!--          </div>&lt;!&ndash; End Service Card &ndash;&gt;-->
+    <!--          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">-->
+    <!--            <div class="service-card d-flex">-->
+    <!--              <div class="icon flex-shrink-0">-->
+    <!--                <i class="bi bi-pc-display"></i>-->
+    <!--              </div>-->
+    <!--              <div>-->
+    <!--                <h3>Mobile Application Development</h3>-->
+    <!--                <p>Bring your mobile product to life with clarity and purpose. We build apps that solve real problems, support your roadmap, and scale effortlessly—whether you’re launching an MVP or expanding an established platform.</p>-->
+    <!--                <a href="service-details.html" class="read-more">Read More <i class="bi bi-arrow-right"></i></a>-->
+    <!--              </div>-->
+    <!--            </div>-->
+    <!--          </div>&lt;!&ndash; End Service Card &ndash;&gt;-->
+    <!--          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">-->
+    <!--            <div class="service-card d-flex">-->
+    <!--              <div class="icon flex-shrink-0">-->
+    <!--                <i class="bi bi-gear"></i>-->
+    <!--              </div>-->
+    <!--              <div>-->
+    <!--                <h3>AI, ML & IoT Development</h3>-->
+    <!--                <p>Turn data into action with intelligent automation and connected devices built for performance and scalability. Our team builds secure, enterprise-grade AI, ML, and IoT ecosystems that improve efficiency, reduce costs, and enable data-driven decision-making</p>-->
+    <!--                <a href="service-details.html" class="read-more">Read More <i class="bi bi-arrow-right"></i></a>-->
+    <!--              </div>-->
+    <!--            </div>-->
+    <!--          </div>&lt;!&ndash; End Service Card &ndash;&gt;-->
+    <!--        </div>-->
+    <!--      </div>-->
+    <!--    </section>-->
+    <!--    <section class="faq-9 faq section light-background" id="faq">-->
 
-<!--      <div class="container">-->
-<!--        <div class="row">-->
+    <!--      <div class="container">-->
+    <!--        <div class="row">-->
 
-<!--          <div class="col-lg-5" data-aos="fade-up">-->
-<!--            <h2 class="faq-title">Have a question? Check out the FAQ</h2>-->
-<!--            <p class="faq-description">Maecenas tempus tellus eget condimentum rhoncus sem quam semper libero sit amet adipiscing sem neque sed ipsum.</p>-->
-<!--            <div class="faq-arrow d-none d-lg-block" data-aos="fade-up" data-aos-delay="200">-->
-<!--              <svg class="faq-arrow" width="200" height="211" viewBox="0 0 200 211" fill="none" xmlns="http://www.w3.org/2000/svg">-->
-<!--                <path d="M198.804 194.488C189.279 189.596 179.529 185.52 169.407 182.07L169.384 182.049C169.227 181.994 169.07 181.939 168.912 181.884C166.669 181.139 165.906 184.546 167.669 185.615C174.053 189.473 182.761 191.837 189.146 195.695C156.603 195.912 119.781 196.591 91.266 179.049C62.5221 161.368 48.1094 130.695 56.934 98.891C84.5539 98.7247 112.556 84.0176 129.508 62.667C136.396 53.9724 146.193 35.1448 129.773 30.2717C114.292 25.6624 93.7109 41.8875 83.1971 51.3147C70.1109 63.039 59.63 78.433 54.2039 95.0087C52.1221 94.9842 50.0776 94.8683 48.0703 94.6608C30.1803 92.8027 11.2197 83.6338 5.44902 65.1074C-1.88449 41.5699 14.4994 19.0183 27.9202 1.56641C28.6411 0.625793 27.2862 -0.561638 26.5419 0.358501C13.4588 16.4098 -0.221091 34.5242 0.896608 56.5659C1.8218 74.6941 14.221 87.9401 30.4121 94.2058C37.7076 97.0203 45.3454 98.5003 53.0334 98.8449C47.8679 117.532 49.2961 137.487 60.7729 155.283C87.7615 197.081 139.616 201.147 184.786 201.155L174.332 206.827C172.119 208.033 174.345 211.287 176.537 210.105C182.06 207.125 187.582 204.122 193.084 201.144C193.346 201.147 195.161 199.887 195.423 199.868C197.08 198.548 193.084 201.144 195.528 199.81C196.688 199.192 197.846 198.552 199.006 197.935C200.397 197.167 200.007 195.087 198.804 194.488ZM60.8213 88.0427C67.6894 72.648 78.8538 59.1566 92.1207 49.0388C98.8475 43.9065 106.334 39.2953 114.188 36.1439C117.295 34.8947 120.798 33.6609 124.168 33.635C134.365 33.5511 136.354 42.9911 132.638 51.031C120.47 77.4222 86.8639 93.9837 58.0983 94.9666C58.8971 92.6666 59.783 90.3603 60.8213 88.0427Z" fill="currentColor"></path>-->
-<!--              </svg>-->
-<!--            </div>-->
-<!--          </div>-->
+    <!--          <div class="col-lg-5" data-aos="fade-up">-->
+    <!--            <h2 class="faq-title">Have a question? Check out the FAQ</h2>-->
+    <!--            <p class="faq-description">Maecenas tempus tellus eget condimentum rhoncus sem quam semper libero sit amet adipiscing sem neque sed ipsum.</p>-->
+    <!--            <div class="faq-arrow d-none d-lg-block" data-aos="fade-up" data-aos-delay="200">-->
+    <!--              <svg class="faq-arrow" width="200" height="211" viewBox="0 0 200 211" fill="none" xmlns="http://www.w3.org/2000/svg">-->
+    <!--                <path d="M198.804 194.488C189.279 189.596 179.529 185.52 169.407 182.07L169.384 182.049C169.227 181.994 169.07 181.939 168.912 181.884C166.669 181.139 165.906 184.546 167.669 185.615C174.053 189.473 182.761 191.837 189.146 195.695C156.603 195.912 119.781 196.591 91.266 179.049C62.5221 161.368 48.1094 130.695 56.934 98.891C84.5539 98.7247 112.556 84.0176 129.508 62.667C136.396 53.9724 146.193 35.1448 129.773 30.2717C114.292 25.6624 93.7109 41.8875 83.1971 51.3147C70.1109 63.039 59.63 78.433 54.2039 95.0087C52.1221 94.9842 50.0776 94.8683 48.0703 94.6608C30.1803 92.8027 11.2197 83.6338 5.44902 65.1074C-1.88449 41.5699 14.4994 19.0183 27.9202 1.56641C28.6411 0.625793 27.2862 -0.561638 26.5419 0.358501C13.4588 16.4098 -0.221091 34.5242 0.896608 56.5659C1.8218 74.6941 14.221 87.9401 30.4121 94.2058C37.7076 97.0203 45.3454 98.5003 53.0334 98.8449C47.8679 117.532 49.2961 137.487 60.7729 155.283C87.7615 197.081 139.616 201.147 184.786 201.155L174.332 206.827C172.119 208.033 174.345 211.287 176.537 210.105C182.06 207.125 187.582 204.122 193.084 201.144C193.346 201.147 195.161 199.887 195.423 199.868C197.08 198.548 193.084 201.144 195.528 199.81C196.688 199.192 197.846 198.552 199.006 197.935C200.397 197.167 200.007 195.087 198.804 194.488ZM60.8213 88.0427C67.6894 72.648 78.8538 59.1566 92.1207 49.0388C98.8475 43.9065 106.334 39.2953 114.188 36.1439C117.295 34.8947 120.798 33.6609 124.168 33.635C134.365 33.5511 136.354 42.9911 132.638 51.031C120.47 77.4222 86.8639 93.9837 58.0983 94.9666C58.8971 92.6666 59.783 90.3603 60.8213 88.0427Z" fill="currentColor"></path>-->
+    <!--              </svg>-->
+    <!--            </div>-->
+    <!--          </div>-->
 
-<!--          <div class="col-lg-7" data-aos="fade-up" data-aos-delay="300">-->
-<!--            <div class="faq-container">-->
+    <!--          <div class="col-lg-7" data-aos="fade-up" data-aos-delay="300">-->
+    <!--            <div class="faq-container">-->
 
-<!--              <div class="faq-item faq-active">-->
-<!--                <h3>Non consectetur a erat nam at lectus urna duis?</h3>-->
-<!--                <div class="faq-content">-->
-<!--                  <p>Feugiat pretium nibh ipsum consequat. Tempus iaculis urna id volutpat lacus laoreet non curabitur gravida. Venenatis lectus magna fringilla urna porttitor rhoncus dolor purus non.</p>-->
-<!--                </div>-->
-<!--                <i class="faq-toggle bi bi-chevron-right"></i>-->
-<!--              </div>&lt;!&ndash; End Faq item&ndash;&gt;-->
+    <!--              <div class="faq-item faq-active">-->
+    <!--                <h3>Non consectetur a erat nam at lectus urna duis?</h3>-->
+    <!--                <div class="faq-content">-->
+    <!--                  <p>Feugiat pretium nibh ipsum consequat. Tempus iaculis urna id volutpat lacus laoreet non curabitur gravida. Venenatis lectus magna fringilla urna porttitor rhoncus dolor purus non.</p>-->
+    <!--                </div>-->
+    <!--                <i class="faq-toggle bi bi-chevron-right"></i>-->
+    <!--              </div>&lt;!&ndash; End Faq item&ndash;&gt;-->
 
-<!--              <div class="faq-item">-->
-<!--                <h3>Feugiat scelerisque varius morbi enim nunc faucibus?</h3>-->
-<!--                <div class="faq-content">-->
-<!--                  <p>Dolor sit amet consectetur adipiscing elit pellentesque habitant morbi. Id interdum velit laoreet id donec ultrices. Fringilla phasellus faucibus scelerisque eleifend donec pretium. Est pellentesque elit ullamcorper dignissim. Mauris ultrices eros in cursus turpis massa tincidunt dui.</p>-->
-<!--                </div>-->
-<!--                <i class="faq-toggle bi bi-chevron-right"></i>-->
-<!--              </div>&lt;!&ndash; End Faq item&ndash;&gt;-->
+    <!--              <div class="faq-item">-->
+    <!--                <h3>Feugiat scelerisque varius morbi enim nunc faucibus?</h3>-->
+    <!--                <div class="faq-content">-->
+    <!--                  <p>Dolor sit amet consectetur adipiscing elit pellentesque habitant morbi. Id interdum velit laoreet id donec ultrices. Fringilla phasellus faucibus scelerisque eleifend donec pretium. Est pellentesque elit ullamcorper dignissim. Mauris ultrices eros in cursus turpis massa tincidunt dui.</p>-->
+    <!--                </div>-->
+    <!--                <i class="faq-toggle bi bi-chevron-right"></i>-->
+    <!--              </div>&lt;!&ndash; End Faq item&ndash;&gt;-->
 
-<!--              <div class="faq-item">-->
-<!--                <h3>Dolor sit amet consectetur adipiscing elit pellentesque?</h3>-->
-<!--                <div class="faq-content">-->
-<!--                  <p>Eleifend mi in nulla posuere sollicitudin aliquam ultrices sagittis orci. Faucibus pulvinar elementum integer enim. Sem nulla pharetra diam sit amet nisl suscipit. Rutrum tellus pellentesque eu tincidunt. Lectus urna duis convallis convallis tellus. Urna molestie at elementum eu facilisis sed odio morbi quis</p>-->
-<!--                </div>-->
-<!--                <i class="faq-toggle bi bi-chevron-right"></i>-->
-<!--              </div>&lt;!&ndash; End Faq item&ndash;&gt;-->
+    <!--              <div class="faq-item">-->
+    <!--                <h3>Dolor sit amet consectetur adipiscing elit pellentesque?</h3>-->
+    <!--                <div class="faq-content">-->
+    <!--                  <p>Eleifend mi in nulla posuere sollicitudin aliquam ultrices sagittis orci. Faucibus pulvinar elementum integer enim. Sem nulla pharetra diam sit amet nisl suscipit. Rutrum tellus pellentesque eu tincidunt. Lectus urna duis convallis convallis tellus. Urna molestie at elementum eu facilisis sed odio morbi quis</p>-->
+    <!--                </div>-->
+    <!--                <i class="faq-toggle bi bi-chevron-right"></i>-->
+    <!--              </div>&lt;!&ndash; End Faq item&ndash;&gt;-->
 
-<!--              <div class="faq-item">-->
-<!--                <h3>Ac odio tempor orci dapibus. Aliquam eleifend mi in nulla?</h3>-->
-<!--                <div class="faq-content">-->
-<!--                  <p>Dolor sit amet consectetur adipiscing elit pellentesque habitant morbi. Id interdum velit laoreet id donec ultrices. Fringilla phasellus faucibus scelerisque eleifend donec pretium. Est pellentesque elit ullamcorper dignissim. Mauris ultrices eros in cursus turpis massa tincidunt dui.</p>-->
-<!--                </div>-->
-<!--                <i class="faq-toggle bi bi-chevron-right"></i>-->
-<!--              </div>&lt;!&ndash; End Faq item&ndash;&gt;-->
+    <!--              <div class="faq-item">-->
+    <!--                <h3>Ac odio tempor orci dapibus. Aliquam eleifend mi in nulla?</h3>-->
+    <!--                <div class="faq-content">-->
+    <!--                  <p>Dolor sit amet consectetur adipiscing elit pellentesque habitant morbi. Id interdum velit laoreet id donec ultrices. Fringilla phasellus faucibus scelerisque eleifend donec pretium. Est pellentesque elit ullamcorper dignissim. Mauris ultrices eros in cursus turpis massa tincidunt dui.</p>-->
+    <!--                </div>-->
+    <!--                <i class="faq-toggle bi bi-chevron-right"></i>-->
+    <!--              </div>&lt;!&ndash; End Faq item&ndash;&gt;-->
 
-<!--              <div class="faq-item">-->
-<!--                <h3>Tempus quam pellentesque nec nam aliquam sem et tortor?</h3>-->
-<!--                <div class="faq-content">-->
-<!--                  <p>Molestie a iaculis at erat pellentesque adipiscing commodo. Dignissim suspendisse in est ante in. Nunc vel risus commodo viverra maecenas accumsan. Sit amet nisl suscipit adipiscing bibendum est. Purus gravida quis blandit turpis cursus in</p>-->
-<!--                </div>-->
-<!--                <i class="faq-toggle bi bi-chevron-right"></i>-->
-<!--              </div>&lt;!&ndash; End Faq item&ndash;&gt;-->
+    <!--              <div class="faq-item">-->
+    <!--                <h3>Tempus quam pellentesque nec nam aliquam sem et tortor?</h3>-->
+    <!--                <div class="faq-content">-->
+    <!--                  <p>Molestie a iaculis at erat pellentesque adipiscing commodo. Dignissim suspendisse in est ante in. Nunc vel risus commodo viverra maecenas accumsan. Sit amet nisl suscipit adipiscing bibendum est. Purus gravida quis blandit turpis cursus in</p>-->
+    <!--                </div>-->
+    <!--                <i class="faq-toggle bi bi-chevron-right"></i>-->
+    <!--              </div>&lt;!&ndash; End Faq item&ndash;&gt;-->
 
-<!--              <div class="faq-item">-->
-<!--                <h3>Perspiciatis quod quo quos nulla quo illum ullam?</h3>-->
-<!--                <div class="faq-content">-->
-<!--                  <p>Enim ea facilis quaerat voluptas quidem et dolorem. Quis et consequatur non sed in suscipit sequi. Distinctio ipsam dolore et.</p>-->
-<!--                </div>-->
-<!--                <i class="faq-toggle bi bi-chevron-right"></i>-->
-<!--              </div>&lt;!&ndash; End Faq item&ndash;&gt;-->
+    <!--              <div class="faq-item">-->
+    <!--                <h3>Perspiciatis quod quo quos nulla quo illum ullam?</h3>-->
+    <!--                <div class="faq-content">-->
+    <!--                  <p>Enim ea facilis quaerat voluptas quidem et dolorem. Quis et consequatur non sed in suscipit sequi. Distinctio ipsam dolore et.</p>-->
+    <!--                </div>-->
+    <!--                <i class="faq-toggle bi bi-chevron-right"></i>-->
+    <!--              </div>&lt;!&ndash; End Faq item&ndash;&gt;-->
 
-<!--            </div>-->
-<!--          </div>-->
+    <!--            </div>-->
+    <!--          </div>-->
 
-<!--        </div>-->
-<!--      </div>-->
-<!--    </section>-->
+    <!--        </div>-->
+    <!--      </div>-->
+    <!--    </section>-->
 </div>
+
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+
+
 
 {% endblock %}
 {% block script %}
 <script>
-const s=[...document.querySelectorAll('#pw-hero .pw-slide')],t=[...document.querySelectorAll('#pw-hero .pw-tabs button')];let n=0;
-function go(i){n=i;s.forEach((e,k)=>e.classList.toggle('pw-on',k===i));t.forEach((e,k)=>{e.classList.remove('pw-on');if(k===i){void e.offsetWidth;e.classList.add('pw-on')}})}
-t.forEach((e,i)=>{e.onclick=()=>go(i);e.addEventListener('animationend',()=>go((i+1)%3))});
+    const s = [...document.querySelectorAll('#pw-hero .pw-slide')],
+        t = [...document.querySelectorAll('#pw-hero .pw-tabs button')];
+    let n = 0;
+
+    function go(i) {
+        n = i;
+        s.forEach((e, k) => e.classList.toggle('pw-on', k === i));
+        t.forEach((e, k) => {
+            e.classList.remove('pw-on');
+            if (k === i) {
+                void e.offsetWidth;
+                e.classList.add('pw-on')
+            }
+        })
+    }
+
+    t.forEach((e, i) => {
+        e.onclick = () => go(i);
+        e.addEventListener('animationend', () => go((i + 1) % 3))
+    });
 </script>
 {% endblock %}
