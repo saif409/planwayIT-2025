@@ -370,6 +370,28 @@
     }
 
     /* Stats */
+    .rp-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+}
+
+.rp-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+}
+
+.rp-stat .num,
+.rp-stat .lbl {
+    text-align: center;
+    width: 100%;
+}
+
     .rp-stats {
         position: relative;
         z-index: 2;
@@ -709,11 +731,9 @@
         <div class="container">
             <div class="row g-4">
                 <div class="col-6 col-lg-3">
-                    <div class="rp-stat">
+                    <div class="rp-stat align-content-center">
                         <div class="rp-icon"><i class="bi bi-send-fill"></i></div>
-                        <div class="num"><span class="purecounter" data-purecounter-start="0"
-                                               data-purecounter-end="10000" data-purecounter-duration="1"></span>+
-                        </div>
+                        <div class="num"><span class="purecounter" data-purecounter-start="0" data-purecounter-end="10000" data-purecounter-duration="1"></span>+</div>
                         <div class="lbl">Emails sent</div>
                     </div>
                 </div>
