@@ -7,233 +7,233 @@ Planway IT | Home
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;600&display=swap"
       rel="stylesheet">
 <style>
-  #pw-features {
-    background: #fbf8ff;
-    padding: 70px 22px;
-    font-family: 'DM Sans', sans-serif
-  }
-
-  #pw-features .pw-grid {
-    max-width: 1200px;
-    margin: auto;
-    display: grid;
-    grid-template-columns:repeat(4, 1fr);
-    gap: 22px
-  }
-
-  #pw-features .pw-fc {
-    background: #fff;
-    border-radius: 24px;
-    padding: 14px 14px 22px;
-    box-shadow: 0 10px 30px rgba(76, 40, 140, .08);
-    transition: translate .25s, box-shadow .25s
-  }
-
-  #pw-features .pw-fc:hover {
-    translate: 0 -8px;
-    box-shadow: 0 22px 40px rgba(76, 40, 140, .18)
-  }
-
-  #pw-features .pw-g {
-    --c: #1f9d6b;
-    --s: #dcf5e8
-  }
-
-  #pw-features .pw-o {
-    --c: #c77b14;
-    --s: #fff0d6
-  }
-
-  #pw-features .pw-b {
-    --c: #2f7fd6;
-    --s: #e1efff
-  }
-
-  #pw-features .pw-r {
-    --c: #d9535f;
-    --s: #ffe6e8
-  }
-
-  #pw-features .pw-demo {
-    height: 150px;
-    border-radius: 16px;
-    background: var(--s);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px
-  }
-
-  #pw-features h3 {
-    font: 800 20px 'Bricolage Grotesque', sans-serif;
-    color: #2e1a47;
-    margin: 0 8px 8px
-  }
-
-  #pw-features p {
-    color: #66567d;
-    font-size: 15px;
-    line-height: 1.6;
-    margin: 0 8px
-  }
-
-  #pw-features .l, #pw-features .chat {
-    background: #fff;
-    color: #2e1a47;
-    font-size: 13px;
-    padding: 8px 14px;
-    border-radius: 20px
-  }
-
-  #pw-features .hi {
-    color: var(--c);
-    font-weight: 700;
-    animation: pw-pop 3s ease-in-out infinite
-  }
-
-  #pw-features i {
-    display: block;
-    background: var(--c)
-  }
-
-  #pw-features .dots, #pw-features .ppl {
-    display: flex;
-    gap: 10px
-  }
-
-  #pw-features .dots i, #pw-features .ppl i {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    animation: pw-pop 2.4s ease-in-out infinite
-  }
-
-  #pw-features .dots i:nth-child(2) {
-    opacity: .65;
-    animation-delay: .3s
-  }
-
-  #pw-features .dots i:nth-child(3) {
-    opacity: .35;
-    animation-delay: .6s
-  }
-
-  #pw-features .ppl i:nth-child(2) {
-    animation-delay: .25s
-  }
-
-  #pw-features .ppl i:nth-child(3) {
-    animation-delay: .5s
-  }
-
-  #pw-features .ppl i:nth-child(4) {
-    animation-delay: .75s
-  }
-
-  #pw-features .cal {
-    display: grid;
-    grid-template-columns:repeat(7, 18px);
-    gap: 7px
-  }
-
-  #pw-features .cal i {
-    height: 18px;
-    border-radius: 5px;
-    opacity: .25;
-    animation: pw-day 3.5s infinite
-  }
-
-  #pw-features .cal i:nth-child(1) {
-    animation-delay: 0.0s
-  }
-
-  #pw-features .cal i:nth-child(2) {
-    animation-delay: 0.25s
-  }
-
-  #pw-features .cal i:nth-child(3) {
-    animation-delay: 0.5s
-  }
-
-  #pw-features .cal i:nth-child(4) {
-    animation-delay: 0.75s
-  }
-
-  #pw-features .cal i:nth-child(5) {
-    animation-delay: 1.0s
-  }
-
-  #pw-features .cal i:nth-child(6) {
-    animation-delay: 1.25s
-  }
-
-  #pw-features .cal i:nth-child(7) {
-    animation-delay: 1.5s
-  }
-
-  #pw-features .cal i:nth-child(8) {
-    animation-delay: 1.75s
-  }
-
-  #pw-features .cal i:nth-child(9) {
-    animation-delay: 2.0s
-  }
-
-  #pw-features .cal i:nth-child(10) {
-    animation-delay: 2.25s
-  }
-
-  #pw-features .cal i:nth-child(11) {
-    animation-delay: 2.5s
-  }
-
-  #pw-features .cal i:nth-child(12) {
-    animation-delay: 2.75s
-  }
-
-  #pw-features .cal i:nth-child(13) {
-    animation-delay: 3.0s
-  }
-
-  #pw-features .cal i:nth-child(14) {
-    animation-delay: 3.25s
-  }
-
-  @keyframes pw-pop {
-    50% {
-      transform: scale(1.1)
+    #pw-features {
+        background: #fbf8ff;
+        padding: 70px 22px;
+        font-family: 'DM Sans', sans-serif
     }
-  }
 
-  @keyframes pw-day {
-    0%, 12% {
-      opacity: 1
-    }
-    20%, 100% {
-      opacity: .25
-    }
-  }
-
-  @media (max-width: 1000px) {
     #pw-features .pw-grid {
-      grid-template-columns:repeat(2, 1fr)
+        max-width: 1200px;
+        margin: auto;
+        display: grid;
+        grid-template-columns:repeat(4, 1fr);
+        gap: 22px
     }
-  }
 
-  @media (max-width: 600px) {
-    #pw-features .pw-grid {
-      grid-template-columns:1fr
+    #pw-features .pw-fc {
+        background: #fff;
+        border-radius: 24px;
+        padding: 14px 14px 22px;
+        box-shadow: 0 10px 30px rgba(76, 40, 140, .08);
+        transition: translate .25s, box-shadow .25s
     }
-  }
 
-  @media (prefers-reduced-motion: reduce) {
-    #pw-features * {
-      animation: none !important;
-      transition: none !important
+    #pw-features .pw-fc:hover {
+        translate: 0 -8px;
+        box-shadow: 0 22px 40px rgba(76, 40, 140, .18)
     }
-  }
+
+    #pw-features .pw-g {
+        --c: #1f9d6b;
+        --s: #dcf5e8
+    }
+
+    #pw-features .pw-o {
+        --c: #c77b14;
+        --s: #fff0d6
+    }
+
+    #pw-features .pw-b {
+        --c: #2f7fd6;
+        --s: #e1efff
+    }
+
+    #pw-features .pw-r {
+        --c: #d9535f;
+        --s: #ffe6e8
+    }
+
+    #pw-features .pw-demo {
+        height: 150px;
+        border-radius: 16px;
+        background: var(--s);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px
+    }
+
+    #pw-features h3 {
+        font: 800 20px 'Bricolage Grotesque', sans-serif;
+        color: #2e1a47;
+        margin: 0 8px 8px
+    }
+
+    #pw-features p {
+        color: #66567d;
+        font-size: 15px;
+        line-height: 1.6;
+        margin: 0 8px
+    }
+
+    #pw-features .l, #pw-features .chat {
+        background: #fff;
+        color: #2e1a47;
+        font-size: 13px;
+        padding: 8px 14px;
+        border-radius: 20px
+    }
+
+    #pw-features .hi {
+        color: var(--c);
+        font-weight: 700;
+        animation: pw-pop 3s ease-in-out infinite
+    }
+
+    #pw-features i {
+        display: block;
+        background: var(--c)
+    }
+
+    #pw-features .dots, #pw-features .ppl {
+        display: flex;
+        gap: 10px
+    }
+
+    #pw-features .dots i, #pw-features .ppl i {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        animation: pw-pop 2.4s ease-in-out infinite
+    }
+
+    #pw-features .dots i:nth-child(2) {
+        opacity: .65;
+        animation-delay: .3s
+    }
+
+    #pw-features .dots i:nth-child(3) {
+        opacity: .35;
+        animation-delay: .6s
+    }
+
+    #pw-features .ppl i:nth-child(2) {
+        animation-delay: .25s
+    }
+
+    #pw-features .ppl i:nth-child(3) {
+        animation-delay: .5s
+    }
+
+    #pw-features .ppl i:nth-child(4) {
+        animation-delay: .75s
+    }
+
+    #pw-features .cal {
+        display: grid;
+        grid-template-columns:repeat(7, 18px);
+        gap: 7px
+    }
+
+    #pw-features .cal i {
+        height: 18px;
+        border-radius: 5px;
+        opacity: .25;
+        animation: pw-day 3.5s infinite
+    }
+
+    #pw-features .cal i:nth-child(1) {
+        animation-delay: 0.0s
+    }
+
+    #pw-features .cal i:nth-child(2) {
+        animation-delay: 0.25s
+    }
+
+    #pw-features .cal i:nth-child(3) {
+        animation-delay: 0.5s
+    }
+
+    #pw-features .cal i:nth-child(4) {
+        animation-delay: 0.75s
+    }
+
+    #pw-features .cal i:nth-child(5) {
+        animation-delay: 1.0s
+    }
+
+    #pw-features .cal i:nth-child(6) {
+        animation-delay: 1.25s
+    }
+
+    #pw-features .cal i:nth-child(7) {
+        animation-delay: 1.5s
+    }
+
+    #pw-features .cal i:nth-child(8) {
+        animation-delay: 1.75s
+    }
+
+    #pw-features .cal i:nth-child(9) {
+        animation-delay: 2.0s
+    }
+
+    #pw-features .cal i:nth-child(10) {
+        animation-delay: 2.25s
+    }
+
+    #pw-features .cal i:nth-child(11) {
+        animation-delay: 2.5s
+    }
+
+    #pw-features .cal i:nth-child(12) {
+        animation-delay: 2.75s
+    }
+
+    #pw-features .cal i:nth-child(13) {
+        animation-delay: 3.0s
+    }
+
+    #pw-features .cal i:nth-child(14) {
+        animation-delay: 3.25s
+    }
+
+    @keyframes pw-pop {
+        50% {
+            transform: scale(1.1)
+        }
+    }
+
+    @keyframes pw-day {
+        0%, 12% {
+            opacity: 1
+        }
+        20%, 100% {
+            opacity: .25
+        }
+    }
+
+    @media (max-width: 1000px) {
+        #pw-features .pw-grid {
+            grid-template-columns:repeat(2, 1fr)
+        }
+    }
+
+    @media (max-width: 600px) {
+        #pw-features .pw-grid {
+            grid-template-columns:1fr
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #pw-features * {
+            animation: none !important;
+            transition: none !important
+        }
+    }
 
     #pw-hero {
         --bg: #fbf8ff;
@@ -1272,7 +1272,7 @@ Planway IT | Home
         color: var(--ink)
     }
 
-      #testimonials.pw-tm {
+    #testimonials.pw-tm {
         background: #fbf8ff;
         padding: 80px 0;
         font-family: 'DM Sans', sans-serif
@@ -1915,13 +1915,31 @@ Planway IT | Home
 
     <div class="container">
         <div id="pw-features">
-  <div class="pw-grid">
-    <div class="pw-fc pw-g" data-aos="fade-up" data-aos-delay="0"><div class="pw-demo" aria-hidden="true"><span class="l">Your weekly offer</span><span class="l hi">✨ 20% off ends tonight</span></div><h3>Smart subject suggestions</h3><p>Get AI-generated subject lines that match your email content and catch attention.</p></div>
-    <div class="pw-fc pw-o" data-aos="fade-up" data-aos-delay="100"><div class="pw-demo" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="l">Your logo here</span></div><h3>Always on-brand</h3><p>Set your logo, colours and business details once, and apply them to every email.</p></div>
-    <div class="pw-fc pw-b" data-aos="fade-up" data-aos-delay="200"><div class="pw-demo" aria-hidden="true"><span class="cal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><h3>Email scheduling</h3><p>Plan campaigns ahead and send them when they matter, from product drops to limited offers.</p></div>
-    <div class="pw-fc pw-r" data-aos="fade-up" data-aos-delay="300"><div class="pw-demo" aria-hidden="true"><span class="chat">Bought in the last 30 days</span><span class="ppl"><i></i><i></i><i></i><i></i></span></div><h3>AI-powered segmentation</h3><p>Describe the contacts you want to reach and get a ready-made group based on details and activity.</p></div>
-  </div>
-</div>
+            <div class="pw-grid">
+                <div class="pw-fc pw-g" data-aos="fade-up" data-aos-delay="0">
+                    <div class="pw-demo" aria-hidden="true"><span class="l">Your weekly offer</span><span class="l hi">✨ 20% off ends tonight</span>
+                    </div>
+                    <h3>Smart subject suggestions</h3>
+                    <p>Get AI-generated subject lines that match your email content and catch attention.</p></div>
+                <div class="pw-fc pw-o" data-aos="fade-up" data-aos-delay="100">
+                    <div class="pw-demo" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span
+                            class="l">Your logo here</span></div>
+                    <h3>Always on-brand</h3>
+                    <p>Set your logo, colours and business details once, and apply them to every email.</p></div>
+                <div class="pw-fc pw-b" data-aos="fade-up" data-aos-delay="200">
+                    <div class="pw-demo" aria-hidden="true"><span class="cal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                    </div>
+                    <h3>Email scheduling</h3>
+                    <p>Plan campaigns ahead and send them when they matter, from product drops to limited offers.</p>
+                </div>
+                <div class="pw-fc pw-r" data-aos="fade-up" data-aos-delay="300">
+                    <div class="pw-demo" aria-hidden="true"><span class="chat">Bought in the last 30 days</span><span
+                            class="ppl"><i></i><i></i><i></i><i></i></span></div>
+                    <h3>AI-powered segmentation</h3>
+                    <p>Describe the contacts you want to reach and get a ready-made group based on details and
+                        activity.</p></div>
+            </div>
+        </div>
     </div>
 
 </section>
@@ -2047,11 +2065,16 @@ Planway IT | Home
                 <div><img src="{% static 'assets/img/image/img/client/fembula.jpg' %}" alt="Fembula"></div>
                 <div><img src="{% static 'assets/img/image/img/client/tripx.jpg' %}" alt="TripX"></div>
                 <div><img src="{% static 'assets/img/image/img/client/tazree_logo.png' %}" alt="Tazree"></div>
-                <div><img src="{% static 'assets/img/image/img/client/learner_schhol.png' %}" alt="Learner School"></div>
-                <div aria-hidden="true"><img src="{% static 'assets/img/image/img/client/fembula.jpg' %}" alt="Fembula"></div>
-                <div aria-hidden="true"><img src="{% static 'assets/img/image/img/client/tripx.jpg' %}" alt="TripX"></div>
-                <div aria-hidden="true"><img src="{% static 'assets/img/image/img/client/tazree_logo.png' %}" alt="Tazree"></div>
-                <div aria-hidden="true"><img src="{% static 'assets/img/image/img/client/learner_schhol.png' %}" alt="Learner School"></div>
+                <div><img src="{% static 'assets/img/image/img/client/learner_schhol.png' %}" alt="Learner School">
+                </div>
+                <div aria-hidden="true"><img src="{% static 'assets/img/image/img/client/fembula.jpg' %}" alt="Fembula">
+                </div>
+                <div aria-hidden="true"><img src="{% static 'assets/img/image/img/client/tripx.jpg' %}" alt="TripX">
+                </div>
+                <div aria-hidden="true"><img src="{% static 'assets/img/image/img/client/tazree_logo.png' %}"
+                                             alt="Tazree"></div>
+                <div aria-hidden="true"><img src="{% static 'assets/img/image/img/client/learner_schhol.png' %}"
+                                             alt="Learner School"></div>
             </div>
         </div>
         <div class="pw-cards">
@@ -2060,38 +2083,53 @@ Planway IT | Home
                     <div class="pw-ava"><img src="{% static 'assets/img/client/1.jpg' %}" alt="Papito Hatashi"></div>
                     <h3>Papito Hatashi</h3>
                     <span class="pw-role">CEO &amp; Founder</span>
-                    <div class="pw-stars" aria-label="5 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+                    <div class="pw-stars" aria-label="5 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
                 </div>
-                <blockquote>“Your booking service application in Malaysia. We combine all barbers, MakeUp Artists , Beautician (experties in Hairstyling & Facial Treatment) Just in one single tap, you will get your booking as easy as peasy.”</blockquote>
+                <blockquote>“Your booking service application in Malaysia. We combine all barbers, MakeUp Artists ,
+                    Beautician (experties in Hairstyling & Facial Treatment) Just in one single tap, you will get your
+                    booking as easy as peasy.”
+                </blockquote>
             </figure>
             <figure class="pw-card pw-o" data-aos="fade-up" data-aos-delay="100">
                 <div class="pw-person">
                     <div class="pw-ava"><img src="{% static 'assets/img/client/2.jpg' %}" alt="Imam Hossain"></div>
                     <h3>Imam Hossain</h3>
                     <span class="pw-role">Chairman</span>
-                    <div class="pw-stars" aria-label="5 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+                    <div class="pw-stars" aria-label="5 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
                 </div>
-                <blockquote>“Vive – It’s such a short and beautiful word, but in Latin it’s got a big meaning; ‘to have life’. We’ve created living and breathing brands for over 20 years. Through creative partnership with our clients, Vive Group fuses strategy with cutting-edge creative to engage audiences across all touch-points, from traditional to social to experiential. It’s what we call ‘Place Branding and Communications’.”</blockquote>
+                <blockquote>“Vive – It’s such a short and beautiful word, but in Latin it’s got a big meaning; ‘to have
+                    life’. We’ve created living and breathing brands for over 20 years. Through creative partnership
+                    with our clients, Vive Group fuses strategy with cutting-edge creative to engage audiences across
+                    all touch-points, from traditional to social to experiential. It’s what we call ‘Place Branding and
+                    Communications’.”
+                </blockquote>
             </figure>
             <figure class="pw-card pw-b" data-aos="fade-up" data-aos-delay="200">
                 <div class="pw-person">
                     <div class="pw-ava"><img src="{% static 'assets/img/client/3.PNG' %}" alt="Md. Abdur Rouf"></div>
                     <h3>Md. Abdur Rouf</h3>
                     <span class="pw-role">Founder &amp; CEO</span>
-                    <div class="pw-stars" aria-label="5 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+                    <div class="pw-stars" aria-label="5 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
                 </div>
-                <blockquote>“This Company created an e-commerce site with the tools to make our business a success, with innovative ideas we feel that our site has unique elements that make us stand out from the crowd.”</blockquote>
+                <blockquote>“This Company created an e-commerce site with the tools to make our business a success, with
+                    innovative ideas we feel that our site has unique elements that make us stand out from the crowd.”
+                </blockquote>
             </figure>
             <figure class="pw-card pw-b" data-aos="fade-up" data-aos-delay="200">
                 <div class="pw-person">
                     <div class="pw-ava"><img src="{% static 'assets/img/client/4.jpg' %}" alt="Md. Abdur Rouf"></div>
                     <h3>Saiful Iqram</h3>
                     <span class="pw-role">Founder & CEO</span>
-                    <div class="pw-stars" aria-label="5 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+                    <div class="pw-stars" aria-label="5 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
                 </div>
-                <blockquote>“This Company created an e-commerce site with the tools to make our business a success, with innovative ideas we feel that our site has unique elements that make us stand out from the crowd.”</blockquote>
+                <blockquote>“This Company created an e-commerce site with the tools to make our business a success, with
+                    innovative ideas we feel that our site has unique elements that make us stand out from the crowd.”
+                </blockquote>
             </figure>
-
 
 
         </div>
@@ -2285,9 +2323,8 @@ Planway IT | Home
     <!--    </section>-->
 </div>
 
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
-
-
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=DM+Sans:wght@400;700&display=swap"
+      rel="stylesheet">
 
 
 {% endblock %}
