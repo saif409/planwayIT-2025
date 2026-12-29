@@ -1,0 +1,59 @@
+{% load static %}
+<style>
+#pw-serv{background:#fdfcff;padding:60px 16px;font-family:'DM Sans',sans-serif;color:#66567d}
+#pw-serv *{box-sizing:border-box}
+#pw-serv .pw-wrap{max-width:1100px;margin:auto}
+#pw-serv h2,#pw-serv h3{color:#2e1a47;font-family:'Bricolage Grotesque',sans-serif;font-weight:800}
+#pw-serv h2{text-align:center;font-size:clamp(22px,2.4vw,30px);margin:0 0 30px}
+#pw-serv .pw-nav{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:20px}
+#pw-serv .pw-nav button{position:relative;overflow:hidden;background:#fff;border:1px solid #e6dcfb;border-radius:16px;padding:16px 8px;color:#2e1a47;font-weight:700;font-size:14px;cursor:pointer;transition:.25s}
+#pw-serv .pw-nav button:hover{transform:translateY(-4px)}
+#pw-serv .pw-nav i{display:block;font-style:normal;font-size:26px;margin-bottom:6px}
+#pw-serv .pw-nav button.pw-on{background:#6c3ce0;border-color:#6c3ce0;color:#fff}
+#pw-serv .pw-on s{position:absolute;left:0;bottom:0;height:4px;background:#ff8a7a;animation:pw-load 6s linear forwards}
+#pw-serv .pw-stage{display:grid;background:#fff;border-radius:24px;box-shadow:0 18px 46px rgba(76,40,140,.1)}
+#pw-serv .pw-pane{grid-area:1/1;display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;padding:34px;opacity:0;visibility:hidden;translate:30px 0;transition:.5s}
+#pw-serv .pw-pane.pw-on{opacity:1;visibility:visible;translate:0 0}
+#pw-serv h3{font-size:22px;margin:0 0 10px}
+#pw-serv ul{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none;padding:0;margin:18px 0 24px}
+#pw-serv li{background:#f5f0ff;color:#2e1a47;border-radius:10px;padding:10px 12px;font-size:14px}
+#pw-serv li:before{content:"✓ ";color:#6c3ce0;font-weight:700}
+#pw-serv a{display:inline-block;background:#6c3ce0;color:#fff;border-radius:30px;padding:11px 24px;text-decoration:none;font-weight:600}
+#pw-serv figure{margin:0;background:#efe7ff;border-radius:100px 20px 20px 20px;height:320px;padding:24px}
+#pw-serv img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;animation:pw-float 5s ease-in-out infinite}
+@keyframes pw-load{from{width:0}to{width:100%}}
+@keyframes pw-float{50%{transform:translateY(-10px)}}
+@media(max-width:900px){#pw-serv .pw-nav{grid-template-columns:repeat(3,1fr)}#pw-serv .pw-pane{grid-template-columns:1fr;padding:22px}#pw-serv ul{grid-template-columns:1fr}#pw-serv figure{height:220px}}
+@media(prefers-reduced-motion:reduce){#pw-serv *{animation:none!important;transition:none!important}}
+</style>
+
+<section id="pw-serv">
+  <div class="pw-wrap">
+    <h2>Here’s what we do best</h2>
+    <div class="pw-nav">
+      <button type="button"><i>💻</i>Web Application<s></s></button>
+      <button type="button"><i>📱</i>Mobile Application<s></s></button>
+      <button type="button"><i>✉️</i>Email Marketing<s></s></button>
+      <button type="button"><i>🤝</i>Staff Augmentation<s></s></button>
+      <button type="button"><i>🎨</i>UI/UX Design<s></s></button>
+      <button type="button"><i>🤖</i>AI, ML & IoT<s></s></button>
+    </div>
+    <div class="pw-stage">
+      <div class="pw-pane"><div><h3>Web Application</h3><p>We offer end-to-end web application development, from a new build to modernising an old one.</p><ul><li>Custom web applications</li><li>Front-end development</li><li>Back-end development</li><li>Legacy app modernisation</li><li>Cloud and cyber security</li></ul><a href="{% url 'contact' %}">Let’s collaborate</a></div><figure><img src="{% static 'assets/img/hand-drawn-flat-design-api-illustration_23-2149365021.avif' %}" alt="" loading="lazy"></figure></div>
+      <div class="pw-pane"><div><h3>Mobile Application</h3><p>Most people carry a smartphone, so we build apps that reach your customers there.</p><ul><li>Android apps</li><li>iOS apps</li><li>Cross-platform apps</li></ul><a href="{% url 'contact' %}">Let’s collaborate</a></div><figure><img src="{% static 'assets/img/mobile-app-development-illustration-svg-download-png-11692216.webp' %}" alt="" loading="lazy"></figure></div>
+      <div class="pw-pane"><div><h3>Email Marketing</h3><p>We help your sales team focus on closing deals with verified prospect lists and well-set-up outreach.</p><ul><li>Verified B2B prospect lists</li><li>Sending domain setup</li><li>Email account and ESP setup</li><li>Email outreach</li></ul><a href="{% url 'contact' %}">Let’s collaborate</a></div><figure><img src="{% static 'assets/img/email-campaign-concept-illustration_114360-1633.avif' %}" alt="" loading="lazy"></figure></div>
+      <div class="pw-pane"><div><h3>Staff Augmentation</h3><p>Scale your team with developers and designers who work alongside your own people.</p><ul><li>Hire developers</li><li>Dedicated team</li><li>Team augmentation</li><li>Flexible co-operation</li></ul><a href="{% url 'contact' %}">Let’s collaborate</a></div><figure><img src="{% static 'assets/img/features-illustration-1.webp' %}" alt="" loading="lazy"></figure></div>
+      <div class="pw-pane"><div><h3>UI/UX Design</h3><p>Clear, responsive designs that adjust their layout and content to every screen.</p><ul><li>Wireframes</li><li>Prototypes</li><li>Interface design</li><li>Responsive layouts</li></ul><a href="{% url 'contact' %}">Let’s collaborate</a></div><figure><img src="{% static 'assets/img/UX_Designer_Image4_50305cb6b8.webp' %}" alt="" loading="lazy"></figure></div>
+      <div class="pw-pane"><div><h3>AI, ML & IoT</h3><p>Add AI and connected devices to your projects, so they can learn from data and communicate.</p><ul><li>AI integration</li><li>AI chatbots</li><li>AI and ML software</li><li>Advanced analytics</li><li>Robotic process automation</li></ul><a href="{% url 'contact' %}">Let’s collaborate</a></div><figure><img src="{% static 'assets/img/Artificial-intelligence-Illustration.jpg' %}" alt="" loading="lazy"></figure></div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var r=document.getElementById('pw-serv'),b=r.querySelectorAll('.pw-nav button'),p=r.querySelectorAll('.pw-pane');
+  function go(i){[b,p].forEach(function(l){l.forEach(function(e,k){e.classList.remove('pw-on');if(k===i){void e.offsetWidth;e.classList.add('pw-on');}});});}
+  b.forEach(function(e,i){e.addEventListener('click',function(){go(i);});e.addEventListener('animationend',function(){go((i+1)%b.length);});});
+  go(0);
+})();
+</script>

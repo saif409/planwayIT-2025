@@ -1649,7 +1649,7 @@ Planway IT | Home
 #pw-industry .pw-ind:hover i{transform:scale(1.2);color:#ff8a7a}
 @media(max-width:900px){#pw-industry .pw-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:480px){#pw-industry .pw-grid{grid-template-columns:repeat(2,1fr)}}
-    #pw-global{background:#fbf8ff;padding:40px 16px 20px;text-align:center;font-family:'DM Sans',sans-serif;overflow:hidden}
+    #pw-global{background:#ffffff;padding:40px 16px 20px;text-align:center;font-family:'DM Sans',sans-serif;overflow:hidden}
 #pw-global *{box-sizing:border-box}
 #pw-global .pw-label{display:inline-block;border:1px solid #6c3ce0;color:#6c3ce0;border-radius:30px;padding:6px 18px;font-size:14px}
 #pw-global h2{max-width:720px;margin:20px auto 30px;color:#2e1a47;font:800 clamp(28px,3.6vw,42px)/1.22 'Bricolage Grotesque',sans-serif}
@@ -1812,6 +1812,7 @@ Planway IT | Home
         </div>
     </div>
 </div>
+{% include 'home/services.html' %}
 <section id="about" class="about section">
 
     <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -1905,172 +1906,6 @@ Planway IT | Home
     <div class="pw-ind"><i class="bi bi-airplane-fill" aria-hidden="true"></i><span>Aviation</span></div>
     <div class="pw-ind"><i class="bi bi-buildings-fill" aria-hidden="true"></i><span>Construction</span></div>
   </div>
-</section>
-<section id="features" class="features section">
-
-    <!-- Section Title -->
-    <div class="container section-title" data-aos="fade-up">
-        <h2 style="font-weight: 900;">Here’s What we do best</h2>
-        <p>Let’s Collaborate</p>
-    </div><!-- End Section Title -->
-
-    <div class="container">
-
-        <div class="d-flex justify-content-center">
-            <ul class="nav nav-tabs" data-aos="fade-up" data-aos-delay="100">
-
-                <li class="nav-item">
-                    <a class="nav-link active show" data-bs-toggle="tab" data-bs-target="#features-tab-2">
-                        <h4>Web Application Development</h4>
-                    </a><!-- End tab nav item -->
-
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" data-bs-toggle="tab" data-bs-target="#features-tab-3">
-                        <h4>Mobile Application Development</h4>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" data-bs-toggle="tab" data-bs-target="#features-tab-4">
-                        <h4>Email Marketing</h4>
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" data-bs-toggle="tab" data-bs-target="#features-tab-5">
-                        <h4>UI/UX Design</h4>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" data-bs-toggle="tab" data-bs-target="#features-tab-6">
-                        <h4>AI, ML & IoT</h4>
-                    </a>
-                </li>
-            </ul>
-        </div>
-        <div class="tab-content" data-aos="fade-up" data-aos-delay="200">
-            <div class="tab-pane fade active show" id="features-tab-2">
-                <div class="row">
-                    <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0 d-flex flex-column justify-content-center">
-                        <h3 style="font-weight: 900;">Web Application Development</h3>
-                        <p class="fst-italic">
-                            With over a decade of experience in web development, we are well-prepared to offer
-                            end-to-end web application development solutions. Opt for the perfect solution, and let us
-                            take your web application to the next level.
-                        </p>
-                        <ul>
-                            <li><i class="bi bi-check-circle-fill"></i> <span>Custom Web Application Development</span>
-                            </li>
-                            <li><i class="bi bi-check-circle-fill"></i> <span>Front-end Development</span></li>
-                            <li><i class="bi bi-check-circle-fill"></i> <span>Back-end Development</span></li>
-                            <li><i class="bi bi-check-circle-fill"></i> <span>Legacy Web App Modernization</span></li>
-                            <li><i class="bi bi-check-circle-fill"></i> <span>Cloud & Cyber Security</span></li>
-                        </ul>
-                    </div>
-                    <div class="col-lg-6 order-1 order-lg-2 text-center">
-                        <img src="{% static 'assets/img/hand-drawn-flat-design-api-illustration_23-2149365021.avif' %}"
-                             alt="" class="img-fluid">
-                    </div>
-                </div>
-            </div>
-            <div class="tab-pane fade" id="features-tab-3">
-                <div class="row">
-                    <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0 d-flex flex-column justify-content-center">
-                        <h3 style="font-weight: 900;">Mobile Application Development</h3>
-                        <ul>
-                            <li><i class="bi bi-check-circle-fill"></i> <span>Android App Development</span></li>
-                            <li><i class="bi bi-check-circle-fill"></i> <span>iOS App Development</span></li>
-                            <li><i class="bi bi-check-circle-fill"></i> <span>Cross-Platform Development</span></li>
-                        </ul>
-                        <p class="fst-italic">
-                            In recent times, mobile devices are taking over the places of web applications as most
-                            people have a
-                            smartphone. People are getting more comfortable with mobile apps. The number of people using
-                            mobile
-                            apps is increasing day by day. So is the need for custom mobile app development
-                        </p>
-                    </div>
-                    <div class="col-lg-6 order-1 order-lg-2 text-center">
-                        <img src="{% static 'assets/img/mobile-app-development-illustration-svg-download-png-11692216.webp' %}"
-                             alt="" class="img-fluid">
-                    </div>
-                </div>
-            </div>
-            <div class="tab-pane fade" id="features-tab-4">
-                <div class="row">
-                    <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0 d-flex flex-column justify-content-center">
-                        <h3 style="font-weight: 900;">Startup Services</h3>
-                        <ul>
-                            <li><i class="bi bi-check-circle-fill"></i> <span>Email Outreach software</span></li>
-                            <li><i class="bi bi-check-circle-fill"></i> <span>Profile Picture for email address</span>
-                            </li>
-                            <li><i class="bi bi-check-circle-fill"></i> <span>Primary email address</span></li>
-                            <li><i class="bi bi-check-circle-fill"></i> <span>Recovery email address</span></li>
-                            <li><i class="bi bi-check-circle-fill"></i> <span>Domain - similar to the main domain</span>
-                            </li>
-                            <li><i class="bi bi-check-circle-fill"></i> <span>ESP (G Suite)</span></li>
-                        </ul>
-                        <p class="fst-italic">
-                            Free your sales team to focus on closing deals. With FindAnyLead LLC’s expert list-building
-                            team, we
-                            provide verified B2B prospect lists so your team can maximize efficiency and drive growth.
-                            Get
-                            started today and see the difference a dedicated team can make!
-                        </p>
-                    </div>
-                    <div class="col-lg-6 order-1 order-lg-2 text-center">
-                        <img src="{% static 'assets/img/email-campaign-concept-illustration_114360-1633.avif' %}" alt=""
-                             class="img-fluid">
-                    </div>
-                </div>
-            </div>
-            <div class="tab-pane fade" id="features-tab-5">
-                <div class="row">
-                    <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0 d-flex flex-column justify-content-center">
-                        <h3 style="font-weight: 900;">UI/UX Design</h3>
-                        <ul>
-                            <li><i class="bi bi-check-circle-fill"></i> <span>Android App Development</span></li>
-                            <li><i class="bi bi-check-circle-fill"></i> <span>iOS App Development</span></li>
-                            <li><i class="bi bi-check-circle-fill"></i> <span>Cross-Platform Development</span></li>
-                        </ul>
-                        <p class="fst-italic">
-                            We provide a fully responsive website where designed and developed to automatically adjust
-                            its layout, content, and design elements viewing.
-                        </p>
-                    </div>
-                    <div class="col-lg-6 order-1 order-lg-2 text-center">
-                        <img src="{% static 'assets/img/UX_Designer_Image4_50305cb6b8.webp' %}" alt=""
-                             class="img-fluid">
-                    </div>
-                </div>
-            </div>
-            <div class="tab-pane fade" id="features-tab-6">
-                <div class="row">
-                    <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0 d-flex flex-column justify-content-center">
-                        <h3 style="font-weight: 900;">AI, ML & IoT Development</h3>
-                        <ul>
-                            <li><i class="bi bi-check-circle-fill"></i> <span>AI Integration</span></li>
-                            <li><i class="bi bi-check-circle-fill"></i> <span>AI Chatbot Development</span></li>
-                            <li><i class="bi bi-check-circle-fill"></i> <span>AI and ML Software and Application Development</span>
-                            </li>
-                            <li><i class="bi bi-check-circle-fill"></i> <span>Advanced Analytics Solutions</span></li>
-                            <li><i class="bi bi-check-circle-fill"></i> <span>Robotics Process Automation</span></li>
-                        </ul>
-                        <p class="fst-italic">
-                            Incorporate AI, ML, and IoT into your projects effortlessly with our development services.
-                            We’re dedicated to creating solutions that harness data, learn from it, and enable seamless
-                            communication between devices.”
-                        </p>
-                    </div>
-                    <div class="col-lg-6 order-1 order-lg-2 text-center">
-                        <img src="{% static 'assets/img/Artificial-intelligence-Illustration.jpg' %}" alt=""
-                             class="img-fluid">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
 </section>
 <section id="features-2" class="features-2 section">
 
