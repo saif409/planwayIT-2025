@@ -1665,6 +1665,33 @@ Planway IT | Home
 @keyframes pw-bob{50%{transform:translateY(-8px)}}
 @media(max-width:600px){#pw-global .pw-tag{font-size:10px;padding:4px 8px;gap:4px}#pw-global .pw-tag img{width:11px;height:11px}}
 @media(prefers-reduced-motion:reduce){#pw-global .pw-tag,#pw-global .pw-line,#pw-global .pw-pulse{animation:none}}
+    #pw-faq{background:#fdfcff;padding:60px 16px;font-family:'DM Sans',sans-serif}
+#pw-faq *{box-sizing:border-box}
+#pw-faq .pw-wrap{max-width:1080px;margin:auto;display:grid;grid-template-columns:1fr 1.6fr;gap:48px;align-items:stretch}
+#pw-faq .pw-label{display:inline-block;border:1px solid #6c3ce0;color:#6c3ce0;border-radius:30px;padding:6px 18px;font-size:14px}
+#pw-faq h2{color:#2e1a47;margin:16px 0 22px;font:800 clamp(22px,2.4vw,30px)/1.3 'Bricolage Grotesque',sans-serif}
+#pw-faq .pw-help{background:#efe7ff;border-radius:20px;padding:24px;color:#66567d;text-align:center}
+#pw-faq .pw-q{font-size:54px;line-height:1;display:inline-block;animation:pw-bob 3s ease-in-out infinite}
+#pw-faq .pw-help a{display:inline-block;margin-top:14px;background:#6c3ce0;color:#fff;border-radius:30px;padding:10px 24px;text-decoration:none;font-weight:600}
+#pw-faq details{background:#fff;border:1px solid #e6dcfb;border-radius:16px;margin-bottom:12px;transition:box-shadow .25s,border-color .25s}
+#pw-faq details[open]{border-color:#6c3ce0;box-shadow:0 14px 30px rgba(76,40,140,.12)}
+#pw-faq summary{display:flex;align-items:center;gap:14px;list-style:none;cursor:pointer;padding:18px 20px;color:#2e1a47;font-weight:700}
+#pw-faq summary::-webkit-details-marker{display:none}
+#pw-faq summary b{color:#6c3ce0}
+#pw-faq summary:after{content:"+";margin-left:auto;width:30px;height:30px;flex:none;border-radius:50%;background:#efe7ff;color:#6c3ce0;display:grid;place-items:center;font-size:20px;transition:.3s}
+#pw-faq details[open] summary:after{transform:rotate(45deg);background:#6c3ce0;color:#fff}
+#pw-faq details p{margin:0;padding:0 20px 20px 50px;color:#66567d;line-height:1.7}
+#pw-faq details[open] p{animation:pw-in .4s ease}
+#pw-faq .pw-left{display:flex;flex-direction:column}
+#pw-faq .pw-help{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 14px 20px}
+#pw-faq .pw-pic{position:relative;flex:1;align-self:stretch;min-height:180px;margin-bottom:12px}
+#pw-faq .pw-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px}
+#pw-faq .pw-left .pw-label{align-self:flex-start}
+#pw-faq details:last-of-type{margin-bottom:0}
+@keyframes pw-in{from{opacity:0;transform:translateY(-8px)}}
+@keyframes pw-bob{50%{transform:translateY(-8px) rotate(8deg)}}
+@media(max-width:800px){#pw-faq .pw-wrap{grid-template-columns:1fr;gap:24px}}
+@media(prefers-reduced-motion:reduce){#pw-faq *{animation:none!important;transition:none!important}}
 </style>
 {% endblock %}
 {% block header %}
@@ -1861,6 +1888,24 @@ Planway IT | Home
     </div>
 
 </section>
+<section id="pw-industry">
+  <span class="pw-label">&#10040; Our Industry Expertise</span>
+  <h2>Solving Industry Challenges with Custom Software Solutions</h2>
+  <div class="pw-grid">
+    <div class="pw-ind"><i class="bi bi-suitcase-lg-fill" aria-hidden="true"></i><span>Travel &amp;<br>Hospitality</span></div>
+    <div class="pw-ind"><i class="bi bi-film" aria-hidden="true"></i><span>Media &amp;<br>Entertainment</span></div>
+    <div class="pw-ind"><i class="bi bi-truck" aria-hidden="true"></i><span>Logistics &amp;<br>Shipping</span></div>
+    <div class="pw-ind"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i><span>Energy &amp;<br>Utilities</span></div>
+    <div class="pw-ind"><i class="bi bi-house-door-fill" aria-hidden="true"></i><span>Mortgage &amp;<br>Lending</span></div>
+    <div class="pw-ind"><i class="bi bi-cup-hot-fill" aria-hidden="true"></i><span>Food &amp;<br>Beverage</span></div>
+    <div class="pw-ind"><i class="bi bi-car-front-fill" aria-hidden="true"></i><span>Automotive</span></div>
+    <div class="pw-ind"><i class="bi bi-trophy-fill" aria-hidden="true"></i><span>Sports</span></div>
+    <div class="pw-ind"><i class="bi bi-bank" aria-hidden="true"></i><span>Banking &amp;<br>Finance</span></div>
+    <div class="pw-ind"><i class="bi bi-credit-card-fill" aria-hidden="true"></i><span>Fintech &amp;<br>Payments</span></div>
+    <div class="pw-ind"><i class="bi bi-airplane-fill" aria-hidden="true"></i><span>Aviation</span></div>
+    <div class="pw-ind"><i class="bi bi-buildings-fill" aria-hidden="true"></i><span>Construction</span></div>
+  </div>
+</section>
 <section id="features" class="features section">
 
     <!-- Section Title -->
@@ -2026,24 +2071,6 @@ Planway IT | Home
         </div>
     </div>
 
-</section>
-<section id="pw-industry">
-  <span class="pw-label">&#10040; Our Industry Expertise</span>
-  <h2>Solving Industry Challenges with Custom Software Solutions</h2>
-  <div class="pw-grid">
-    <div class="pw-ind"><i class="bi bi-suitcase-lg-fill" aria-hidden="true"></i><span>Travel &amp;<br>Hospitality</span></div>
-    <div class="pw-ind"><i class="bi bi-film" aria-hidden="true"></i><span>Media &amp;<br>Entertainment</span></div>
-    <div class="pw-ind"><i class="bi bi-truck" aria-hidden="true"></i><span>Logistics &amp;<br>Shipping</span></div>
-    <div class="pw-ind"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i><span>Energy &amp;<br>Utilities</span></div>
-    <div class="pw-ind"><i class="bi bi-house-door-fill" aria-hidden="true"></i><span>Mortgage &amp;<br>Lending</span></div>
-    <div class="pw-ind"><i class="bi bi-cup-hot-fill" aria-hidden="true"></i><span>Food &amp;<br>Beverage</span></div>
-    <div class="pw-ind"><i class="bi bi-car-front-fill" aria-hidden="true"></i><span>Automotive</span></div>
-    <div class="pw-ind"><i class="bi bi-trophy-fill" aria-hidden="true"></i><span>Sports</span></div>
-    <div class="pw-ind"><i class="bi bi-bank" aria-hidden="true"></i><span>Banking &amp;<br>Finance</span></div>
-    <div class="pw-ind"><i class="bi bi-credit-card-fill" aria-hidden="true"></i><span>Fintech &amp;<br>Payments</span></div>
-    <div class="pw-ind"><i class="bi bi-airplane-fill" aria-hidden="true"></i><span>Aviation</span></div>
-    <div class="pw-ind"><i class="bi bi-buildings-fill" aria-hidden="true"></i><span>Construction</span></div>
-  </div>
 </section>
 <section id="features-2" class="features-2 section">
 
@@ -2300,78 +2327,22 @@ Planway IT | Home
         </div>
     </div>
 </section>
-<section class="faq-9 faq section light-background" id="faq">
-
-          <div class="container">
-            <div class="row">
-
-              <div class="col-lg-5" data-aos="fade-up">
-                <h2 class="faq-title">Have a question? Check out the FAQ</h2>
-                <p class="faq-description">Maecenas tempus tellus eget condimentum rhoncus sem quam semper libero sit amet adipiscing sem neque sed ipsum.</p>
-                <div class="faq-arrow d-none d-lg-block" data-aos="fade-up" data-aos-delay="200">
-                  <svg class="faq-arrow" width="200" height="211" viewBox="0 0 200 211" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M198.804 194.488C189.279 189.596 179.529 185.52 169.407 182.07L169.384 182.049C169.227 181.994 169.07 181.939 168.912 181.884C166.669 181.139 165.906 184.546 167.669 185.615C174.053 189.473 182.761 191.837 189.146 195.695C156.603 195.912 119.781 196.591 91.266 179.049C62.5221 161.368 48.1094 130.695 56.934 98.891C84.5539 98.7247 112.556 84.0176 129.508 62.667C136.396 53.9724 146.193 35.1448 129.773 30.2717C114.292 25.6624 93.7109 41.8875 83.1971 51.3147C70.1109 63.039 59.63 78.433 54.2039 95.0087C52.1221 94.9842 50.0776 94.8683 48.0703 94.6608C30.1803 92.8027 11.2197 83.6338 5.44902 65.1074C-1.88449 41.5699 14.4994 19.0183 27.9202 1.56641C28.6411 0.625793 27.2862 -0.561638 26.5419 0.358501C13.4588 16.4098 -0.221091 34.5242 0.896608 56.5659C1.8218 74.6941 14.221 87.9401 30.4121 94.2058C37.7076 97.0203 45.3454 98.5003 53.0334 98.8449C47.8679 117.532 49.2961 137.487 60.7729 155.283C87.7615 197.081 139.616 201.147 184.786 201.155L174.332 206.827C172.119 208.033 174.345 211.287 176.537 210.105C182.06 207.125 187.582 204.122 193.084 201.144C193.346 201.147 195.161 199.887 195.423 199.868C197.08 198.548 193.084 201.144 195.528 199.81C196.688 199.192 197.846 198.552 199.006 197.935C200.397 197.167 200.007 195.087 198.804 194.488ZM60.8213 88.0427C67.6894 72.648 78.8538 59.1566 92.1207 49.0388C98.8475 43.9065 106.334 39.2953 114.188 36.1439C117.295 34.8947 120.798 33.6609 124.168 33.635C134.365 33.5511 136.354 42.9911 132.638 51.031C120.47 77.4222 86.8639 93.9837 58.0983 94.9666C58.8971 92.6666 59.783 90.3603 60.8213 88.0427Z" fill="currentColor"></path>
-                  </svg>
-                </div>
-              </div>
-
-              <div class="col-lg-7" data-aos="fade-up" data-aos-delay="300">
-                <div class="faq-container">
-
-                  <div class="faq-item faq-active">
-                    <h3>Non consectetur a erat nam at lectus urna duis?</h3>
-                    <div class="faq-content">
-                      <p>Feugiat pretium nibh ipsum consequat. Tempus iaculis urna id volutpat lacus laoreet non curabitur gravida. Venenatis lectus magna fringilla urna porttitor rhoncus dolor purus non.</p>
-                    </div>
-                    <i class="faq-toggle bi bi-chevron-right"></i>
-                  </div><!-- End Faq item-->
-
-                  <div class="faq-item">
-                    <h3>Feugiat scelerisque varius morbi enim nunc faucibus?</h3>
-                    <div class="faq-content">
-                      <p>Dolor sit amet consectetur adipiscing elit pellentesque habitant morbi. Id interdum velit laoreet id donec ultrices. Fringilla phasellus faucibus scelerisque eleifend donec pretium. Est pellentesque elit ullamcorper dignissim. Mauris ultrices eros in cursus turpis massa tincidunt dui.</p>
-                    </div>
-                    <i class="faq-toggle bi bi-chevron-right"></i>
-                  </div><!-- End Faq item-->
-
-                  <div class="faq-item">
-                    <h3>Dolor sit amet consectetur adipiscing elit pellentesque?</h3>
-                    <div class="faq-content">
-                      <p>Eleifend mi in nulla posuere sollicitudin aliquam ultrices sagittis orci. Faucibus pulvinar elementum integer enim. Sem nulla pharetra diam sit amet nisl suscipit. Rutrum tellus pellentesque eu tincidunt. Lectus urna duis convallis convallis tellus. Urna molestie at elementum eu facilisis sed odio morbi quis</p>
-                    </div>
-                    <i class="faq-toggle bi bi-chevron-right"></i>
-                  </div><!-- End Faq item-->
-
-                  <div class="faq-item">
-                    <h3>Ac odio tempor orci dapibus. Aliquam eleifend mi in nulla?</h3>
-                    <div class="faq-content">
-                      <p>Dolor sit amet consectetur adipiscing elit pellentesque habitant morbi. Id interdum velit laoreet id donec ultrices. Fringilla phasellus faucibus scelerisque eleifend donec pretium. Est pellentesque elit ullamcorper dignissim. Mauris ultrices eros in cursus turpis massa tincidunt dui.</p>
-                    </div>
-                    <i class="faq-toggle bi bi-chevron-right"></i>
-                  </div><!-- End Faq item-->
-
-                  <div class="faq-item">
-                    <h3>Tempus quam pellentesque nec nam aliquam sem et tortor?</h3>
-                    <div class="faq-content">
-                      <p>Molestie a iaculis at erat pellentesque adipiscing commodo. Dignissim suspendisse in est ante in. Nunc vel risus commodo viverra maecenas accumsan. Sit amet nisl suscipit adipiscing bibendum est. Purus gravida quis blandit turpis cursus in</p>
-                    </div>
-                    <i class="faq-toggle bi bi-chevron-right"></i>
-                  </div><!-- End Faq item-->
-
-                  <div class="faq-item">
-                    <h3>Perspiciatis quod quo quos nulla quo illum ullam?</h3>
-                    <div class="faq-content">
-                      <p>Enim ea facilis quaerat voluptas quidem et dolorem. Quis et consequatur non sed in suscipit sequi. Distinctio ipsam dolore et.</p>
-                    </div>
-                    <i class="faq-toggle bi bi-chevron-right"></i>
-                  </div><!-- End Faq item-->
-
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </section>
+<section id="pw-faq">
+  <div class="pw-wrap">
+    <div class="pw-left">
+      <span class="pw-label">FAQ</span>
+      <h2>Have a question? Check out the FAQ</h2>
+      <div class="pw-help"><div class="pw-pic"><img src="{% static 'assets/img/about-5.webp' %}" alt="Planway IT team"></div>Still have a question? We are happy to help.<br><a href="{% url 'contact' %}">Contact us</a></div>
+    </div>
+    <div>
+      <details name="pw-faq" open><summary><b>01</b>What services do you offer?</summary><p>Web design, web application development with Python and Django, mobile apps, email marketing and AI integration.</p></details>
+      <details name="pw-faq"><summary><b>02</b>How much does a website cost?</summary><p>It depends on the pages and features you need. Send us your requirements and we will prepare a quote.</p></details>
+      <details name="pw-faq"><summary><b>03</b>How long does a project take?</summary><p>Timelines depend on the scope. We agree on a schedule with you before work starts.</p></details>
+      <details name="pw-faq"><summary><b>04</b>Do you work with clients outside Bangladesh?</summary><p>Yes, we can work with you online. Contact us to set up a call.</p></details>
+      <details name="pw-faq"><summary><b>05</b>How do I get started?</summary><p>Email contact@planwayit.com or call +880 1580-905792 and tell us about your project.</p></details>
+    </div>
+  </div>
+</section>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=DM+Sans:wght@400;700&display=swap"
       rel="stylesheet">
 
