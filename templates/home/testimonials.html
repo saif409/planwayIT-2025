@@ -1,0 +1,84 @@
+{% load static %}
+<section id="testimonials" class="pw-t">
+  <style>
+    .pw-t{--pw-accent:var(--accent-color,#1f6fe5);--pw-ink:#16243a;--pw-soft:color-mix(in srgb,var(--pw-accent) 9%,#fff);background:#fff;color:var(--pw-ink);padding:96px 20px}
+    .pw-t__wrap{max-width:980px;margin:0 auto;text-align:center}
+    .pw-t h2{font-size:clamp(1.8rem,4vw,2.75rem);letter-spacing:-.02em;margin:0 0 8px;color:var(--pw-ink)}
+    .pw-t__lead{margin:0 0 44px;color:#5b6a80}
+    .pw-t__grid{display:flex;flex-direction:column;gap:28px}
+    .pw-t__quote{display:grid;grid-template-columns:300px 1fr;margin:0;text-align:left;background:var(--pw-soft);border-radius:28px;overflow:hidden;min-height:340px;animation:pw-in .35s ease}
+    .pw-t__quote[hidden]{display:none}
+    .pw-t__quote>img{width:100%;height:100%;object-fit:cover}
+    .pw-t__body{padding:clamp(28px,5vw,56px);display:flex;flex-direction:column;justify-content:center}
+    .pw-t__body::before{content:"\201C";font:700 110px/.65 Georgia,serif;color:var(--pw-accent)}
+    .pw-t__quote p{font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.6;margin:0 0 28px}
+    .pw-t__quote footer{border-top:1px solid color-mix(in srgb,var(--pw-accent) 25%,#fff);padding-top:16px;color:#5b6a80}
+    .pw-t__quote footer b{display:block;color:var(--pw-ink);font-size:1.1rem}
+    .pw-t__people{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+    .pw-t__person{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #dfe6f0;border-radius:99px;padding:6px 20px 6px 6px;cursor:pointer;color:inherit;font:inherit;transition:border-color .2s,background .2s}
+    .pw-t__person img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+    .pw-t__person:hover{border-color:var(--pw-accent)}
+    .pw-t__person[aria-pressed="true"]{background:var(--pw-accent);border-color:var(--pw-accent);color:#fff}
+    .pw-t__person:focus-visible{outline:3px solid var(--pw-accent);outline-offset:3px}
+    @keyframes pw-in{from{opacity:0}to{opacity:1}}
+    @media(max-width:700px){.pw-t__quote{grid-template-columns:1fr}.pw-t__quote>img{height:260px}}
+    @media(prefers-reduced-motion:reduce){.pw-t__quote{animation:none}}
+  </style>
+
+  <div class="pw-t__wrap">
+    <h2>What our clients say</h2>
+    <p class="pw-t__lead">Select a client to read their feedback.</p>
+
+    <div class="pw-t__grid">
+      <div>
+        <blockquote class="pw-t__quote" id="pw-q1">
+          <img src="{% static 'assets/img/client/3.PNG' %}" alt="Md. Abdur Rouf">
+          <div class="pw-t__body">
+            <p>This company created an e-commerce site with the tools to make our business a success. With innovative ideas, we feel our site has unique elements that make us stand out from the crowd.</p>
+            <footer><b>Md. Abdur Rouf</b>Founder &amp; CEO</footer>
+          </div>
+        </blockquote>
+        <blockquote class="pw-t__quote" id="pw-q2" hidden>
+          <img src="{% static 'assets/img/client/1.jpg' %}" alt="Papito Hatashi">
+          <div class="pw-t__body">
+            <p>[Add Papito Hatashi's real feedback here]</p>
+            <footer><b>Papito Hatashi</b>CEO &amp; Founder</footer>
+          </div>
+        </blockquote>
+        <blockquote class="pw-t__quote" id="pw-q3" hidden>
+          <img src="{% static 'assets/img/client/2.jpg' %}" alt="Imam Hossain">
+          <div class="pw-t__body">
+            <p>[Add Imam Hossain's real feedback here]</p>
+            <footer><b>Imam Hossain</b>Chairman</footer>
+          </div>
+        </blockquote>
+      </div>
+      <div class="pw-t__people">
+        <button type="button" class="pw-t__person" aria-pressed="true" data-q="pw-q1">
+          <img src="{% static 'assets/img/client/3.PNG' %}" alt=""><span>Md. Abdur Rouf</span>
+        </button>
+        <button type="button" class="pw-t__person" aria-pressed="false" data-q="pw-q2">
+          <img src="{% static 'assets/img/client/1.jpg' %}" alt=""><span>Papito Hatashi</span>
+        </button>
+        <button type="button" class="pw-t__person" aria-pressed="false" data-q="pw-q3">
+          <img src="{% static 'assets/img/client/2.jpg' %}" alt=""><span>Imam Hossain</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.getElementById('testimonials');
+      var buttons = root.querySelectorAll('.pw-t__person');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          buttons.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn);
+            document.getElementById(b.dataset.q).hidden = b !== btn;
+          });
+        });
+      });
+    })();
+  </script>
+</section>
