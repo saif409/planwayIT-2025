@@ -1,6 +1,6 @@
 {% load static %}
 <style>
-#pw-serv{background:#fdfcff;padding:60px 16px;font-family:'DM Sans',sans-serif;color:#66567d}
+#pw-serv{overflow:hidden;background:#fdfcff;padding:60px 16px;font-family:'DM Sans',sans-serif;color:#66567d}
 #pw-serv *{box-sizing:border-box}
 #pw-serv .pw-wrap{max-width:1100px;margin:auto}
 #pw-serv h2,#pw-serv h3{color:#2e1a47;font-family:'Bricolage Grotesque',sans-serif;font-weight:800}
@@ -23,7 +23,7 @@
 #pw-serv img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;animation:pw-float 5s ease-in-out infinite}
 @keyframes pw-load{from{width:0}to{width:100%}}
 @keyframes pw-float{50%{transform:translateY(-10px)}}
-@media(max-width:900px){#pw-serv .pw-nav{grid-template-columns:repeat(3,1fr)}#pw-serv .pw-pane{grid-template-columns:1fr;padding:22px}#pw-serv ul{grid-template-columns:1fr}#pw-serv figure{height:220px}}
+@media(max-width:900px){#pw-serv .pw-nav{grid-template-columns:repeat(2,minmax(0,1fr))}#pw-serv .pw-stage{grid-template-columns:minmax(0,1fr)}#pw-serv .pw-pane{grid-template-columns:1fr;padding:22px}#pw-serv ul{grid-template-columns:1fr}#pw-serv figure{height:220px}}
 @media(prefers-reduced-motion:reduce){#pw-serv *{animation:none!important;transition:none!important}}
 </style>
 

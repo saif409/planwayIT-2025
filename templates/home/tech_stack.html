@@ -1,0 +1,80 @@
+<style>
+#pw-stack{background:#fbf8ff;padding:40px 16px 60px;text-align:center;font-family:'DM Sans',sans-serif}
+#pw-stack *{box-sizing:border-box}
+#pw-stack .pw-label{display:inline-block;border:1px solid #6c3ce0;color:#6c3ce0;border-radius:30px;padding:6px 18px;font-size:14px}
+#pw-stack h2{max-width:720px;margin:20px auto 40px;color:#2e1a47;font:800 clamp(22px,2.4vw,30px)/1.22 'Bricolage Grotesque',sans-serif}
+#pw-stack .pw-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 34px;margin-bottom:56px}
+#pw-stack .pw-nav button{background:none;border:0;border-bottom:2px solid transparent;padding:4px 2px;color:#2e1a47;font-size:14px;cursor:pointer}
+#pw-stack .pw-nav button.pw-on{color:#6c3ce0;border-color:#6c3ce0}
+#pw-stack .pw-pane{display:none;grid-template-columns:repeat(6,1fr);max-width:960px;margin:auto}
+#pw-stack .pw-pane.pw-on{display:grid}
+#pw-stack .pw-cell{position:relative;height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#2e1a47;font-size:14px;font-weight:700;border-right:1px solid #e6dcfb;border-bottom:1px solid #e6dcfb}
+#pw-stack .pw-cell:nth-child(6n),#pw-stack .pw-cell:last-child{border-right:0}
+#pw-stack .pw-cell:not(:nth-child(6n)):after{content:"";position:absolute;right:-7px;bottom:-7px;width:13px;height:13px;background:#d9c9fb;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);z-index:1}
+#pw-stack .pw-cell img{width:40px;height:40px;transition:transform .25s}
+#pw-stack .pw-cell:hover img{transform:translateY(-6px) scale(1.12)}
+@media(max-width:700px){#pw-stack .pw-pane{grid-template-columns:repeat(3,1fr)}#pw-stack .pw-cell:nth-child(3n){border-right:0}#pw-stack .pw-cell:nth-child(3n):after{display:none}}
+</style>
+
+<section id="pw-stack">
+  <span class="pw-label">&#10040; Our Tech Stack</span>
+  <h2>Our Technology Stack for Next-Gen Software Development</h2>
+  <div class="pw-nav"><button type="button" class="pw-on">Web</button><button type="button">Mobile</button><button type="button">Data</button><button type="button">Enterprise</button><button type="button">Cloud</button><button type="button">Database</button></div>
+    <div class="pw-pane pw-on">
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" loading="lazy"><span>JavaScript</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="" loading="lazy"><span>Node.js</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" loading="lazy"><span>React.js</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vuejs/vuejs-original.svg" alt="" loading="lazy"><span>Vue.js</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/angular/angular-original.svg" alt="" loading="lazy"><span>Angular</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/swift/swift-original.svg" alt="" loading="lazy"><span>Swift</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/django/django-plain.svg" alt="" loading="lazy"><span>Django</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/laravel/laravel-original.svg" alt="" loading="lazy"><span>Laravel</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/flask/flask-original.svg" alt="" loading="lazy"><span>Flask</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/dotnetcore/dotnetcore-original.svg" alt="" loading="lazy"><span>.NET Core</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/astro/astro-original.svg" alt="" loading="lazy"><span>Astro</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/svelte/svelte-original.svg" alt="" loading="lazy"><span>Svelte</span></div>
+    </div>
+    <div class="pw-pane">
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/flutter/flutter-original.svg" alt="" loading="lazy"><span>Flutter</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/android/android-original.svg" alt="" loading="lazy"><span>Android</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/apple/apple-original.svg" alt="" loading="lazy"><span>iOS</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/swift/swift-original.svg" alt="" loading="lazy"><span>Swift</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/kotlin/kotlin-original.svg" alt="" loading="lazy"><span>Kotlin</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" loading="lazy"><span>React Native</span></div>
+    </div>
+    <div class="pw-pane">
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" loading="lazy"><span>Python</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pandas/pandas-original.svg" alt="" loading="lazy"><span>Pandas</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/numpy/numpy-original.svg" alt="" loading="lazy"><span>NumPy</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/jupyter/jupyter-original.svg" alt="" loading="lazy"><span>Jupyter</span></div>
+    </div>
+    <div class="pw-pane">
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" loading="lazy"><span>Java</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/spring/spring-original.svg" alt="" loading="lazy"><span>Spring</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/csharp/csharp-original.svg" alt="" loading="lazy"><span>C#</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/dotnetcore/dotnetcore-original.svg" alt="" loading="lazy"><span>.NET Core</span></div>
+    </div>
+    <div class="pw-pane">
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" alt="" loading="lazy"><span>AWS</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/azure/azure-original.svg" alt="" loading="lazy"><span>Azure</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/googlecloud/googlecloud-original.svg" alt="" loading="lazy"><span>Google Cloud</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="" loading="lazy"><span>Docker</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/kubernetes/kubernetes-original.svg" alt="" loading="lazy"><span>Kubernetes</span></div>
+    </div>
+    <div class="pw-pane">
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="" loading="lazy"><span>PostgreSQL</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" alt="" loading="lazy"><span>MySQL</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mongodb/mongodb-original.svg" alt="" loading="lazy"><span>MongoDB</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/redis/redis-original.svg" alt="" loading="lazy"><span>Redis</span></div>
+      <div class="pw-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/sqlite/sqlite-original.svg" alt="" loading="lazy"><span>SQLite</span></div>
+    </div>
+</section>
+
+<script>
+(function(){
+  var root=document.getElementById('pw-stack'),btns=root.querySelectorAll('.pw-nav button'),panes=root.querySelectorAll('.pw-pane');
+  btns.forEach(function(b,i){b.addEventListener('click',function(){
+    btns.forEach(function(x,k){x.classList.toggle('pw-on',k===i);panes[k].classList.toggle('pw-on',k===i);});
+  });});
+})();
+</script>

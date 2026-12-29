@@ -1,0 +1,33 @@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+#pw-industry{background:#fbf8ff;padding:40px 16px 60px;text-align:center;font-family:'DM Sans',sans-serif}
+#pw-industry *{box-sizing:border-box}
+#pw-industry .pw-label{display:inline-block;border:1px solid #6c3ce0;color:#6c3ce0;border-radius:30px;padding:6px 18px;font-size:14px}
+#pw-industry h2{max-width:720px;margin:20px auto 48px;color:#2e1a47;font:800 clamp(22px,2.4vw,30px)/1.22 'Bricolage Grotesque',sans-serif}
+#pw-industry .pw-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;max-width:1040px;margin:auto}
+#pw-industry .pw-ind{min-height:136px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#fff;border:1px solid #e6dcfb;border-radius:12px;color:#2e1a47;font-size:14px;font-weight:700;line-height:1.4;transition:transform .25s,box-shadow .25s,border-color .25s}
+#pw-industry .pw-ind i{font-size:32px;color:#6c3ce0;transition:transform .25s}
+#pw-industry .pw-ind:hover{transform:translateY(-6px);border-color:#6c3ce0;box-shadow:0 16px 30px rgba(76,40,140,.16)}
+#pw-industry .pw-ind:hover i{transform:scale(1.2);color:#ff8a7a}
+@media(max-width:900px){#pw-industry .pw-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){#pw-industry .pw-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+
+<section id="pw-industry">
+  <span class="pw-label">&#10040; Our Industry Expertise</span>
+  <h2>Solving Industry Challenges with Custom Software Solutions</h2>
+  <div class="pw-grid">
+    <div class="pw-ind"><i class="bi bi-suitcase-lg-fill" aria-hidden="true"></i><span>Travel &amp;<br>Hospitality</span></div>
+    <div class="pw-ind"><i class="bi bi-film" aria-hidden="true"></i><span>Media &amp;<br>Entertainment</span></div>
+    <div class="pw-ind"><i class="bi bi-truck" aria-hidden="true"></i><span>Logistics &amp;<br>Shipping</span></div>
+    <div class="pw-ind"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i><span>Energy &amp;<br>Utilities</span></div>
+    <div class="pw-ind"><i class="bi bi-house-door-fill" aria-hidden="true"></i><span>Mortgage &amp;<br>Lending</span></div>
+    <div class="pw-ind"><i class="bi bi-cup-hot-fill" aria-hidden="true"></i><span>Food &amp;<br>Beverage</span></div>
+    <div class="pw-ind"><i class="bi bi-car-front-fill" aria-hidden="true"></i><span>Automotive</span></div>
+    <div class="pw-ind"><i class="bi bi-trophy-fill" aria-hidden="true"></i><span>Sports</span></div>
+    <div class="pw-ind"><i class="bi bi-bank" aria-hidden="true"></i><span>Banking &amp;<br>Finance</span></div>
+    <div class="pw-ind"><i class="bi bi-credit-card-fill" aria-hidden="true"></i><span>Fintech &amp;<br>Payments</span></div>
+    <div class="pw-ind"><i class="bi bi-airplane-fill" aria-hidden="true"></i><span>Aviation</span></div>
+    <div class="pw-ind"><i class="bi bi-buildings-fill" aria-hidden="true"></i><span>Construction</span></div>
+  </div>
+</section>
