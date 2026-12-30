@@ -1,0 +1,65 @@
+<footer id="pw-footer">
+  <style>
+    #pw-footer{background:#24283d;color:#b9bdd0;border-top:3px solid #ed7918;padding:28px 16px 12px;font-family:'Roboto',sans-serif;font-size:13px;line-height:1.6}
+    #pw-footer *{box-sizing:border-box}
+    #pw-footer .pw-wrap{max-width:1140px;margin:auto}
+    #pw-footer .pw-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:24px}
+    #pw-footer h4{color:#fff;font-size:14px;margin:0 0 10px}
+    #pw-footer a{color:#b9bdd0;text-decoration:none;overflow-wrap:anywhere}
+    #pw-footer a:hover{color:#ed7918}
+    #pw-footer .pw-brand{color:#ed7918;font:800 19px 'Nunito',sans-serif}
+    #pw-footer p{margin:6px 0 10px}
+    #pw-footer ul{list-style:none;padding:0;margin:0}
+    #pw-footer .pw-two{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+    #pw-footer li{margin-bottom:4px}
+    #pw-footer .pw-social{display:flex;gap:8px}
+    #pw-footer .pw-social a{width:30px;height:30px;border-radius:8px;background:#323750;display:grid;place-items:center}
+    #pw-footer .pw-social a:hover{background:#ed7918;color:#fff}
+    #pw-footer .pw-copy{border-top:1px solid #3a3f5a;margin-top:18px;padding-top:10px;text-align:center;font-size:12px}
+    @media(max-width:800px){#pw-footer .pw-grid{grid-template-columns:1fr 1fr;gap:18px}#pw-footer .pw-grid>div:first-child,#pw-footer .pw-grid>div:last-child{grid-column:1/-1}}
+  </style>
+  <div class="pw-wrap">
+    <div class="pw-grid">
+      <div>
+        <a class="pw-brand" href="{% url 'home' %}">Planway IT</a>
+        <p>Web design, development and email marketing.</p>
+        <div class="pw-social">
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="{% url 'about' %}">About us</a></li>
+          <li><a href="{% url 'team' %}">Team</a></li>
+          <li><a href="{% url 'case_study' %}">Case Studies</a></li>
+          <li><a href="{% url 'pricing' %}">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="{% url 'service' %}">Web Design</a></li>
+          <li><a href="{% url 'service' %}">Web Development</a></li>
+          <li><a href="{% url 'how_email_works' %}">Email Marketing</a></li>
+          <li><a href="{% url 'result' %}">Email Results</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><i class="bi bi-geo-alt"></i> Singpara Mur, Sherpur Shadar, Sherpur, Mymensingh</li>
+          <li><i class="bi bi-telephone"></i> <a href="tel:+8801580905792">+880 1580-905792</a></li>
+          <li><i class="bi bi-envelope"></i> <a href="mailto:contact@planwayit.com">contact@planwayit.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pw-copy">© {% now "Y" %} Planway IT. All Rights Reserved.</div>
+  </div>
+  {% block footer %}
+
+  {% endblock %}
+</footer>

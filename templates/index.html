@@ -297,82 +297,10 @@ Planway IT | Home
     </div>
 </div>
 {% include 'home/services.html' %}
-<section id="about" class="about section">
 
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div class="row gy-4 align-items-center justify-content-between">
-
-            <div class="col-xl-5" data-aos="fade-up" data-aos-delay="200">
-                <span class="about-meta">MORE ABOUT US</span>
-                <h2 class="about-title" style="font-weight: 900;">Planway IT Mission, Vision & Value</h2>
-                <p class="about-description">We strive to enable our clients achieve more with excellent quality at
-                    great cost, making us their go-to company for their digital transformation.
-                    <br><br>We envision as a top-notch software company having both products and services that empower
-                    businesses to grow faster while saving time and money for millions of stakeholders, and to make
-                    Bangladesh a highly desirable destination for outsourcing software development.</p>
-
-                <div class="row feature-list-wrapper">
-                    <div class="col-md-6">
-                        <ul class="feature-list">
-                            <li><i class="bi bi-check-circle-fill"></i> Taking Ownership</li>
-                            <li><i class="bi bi-check-circle-fill"></i> Honesty & Integrity</li>
-                            <li><i class="bi bi-check-circle-fill"></i> Openness & Respectfulness</li>
-                        </ul>
-                    </div>
-                    <div class="col-md-6">
-                        <ul class="feature-list">
-                            <li><i class="bi bi-check-circle-fill"></i> Self-criticism</li>
-                            <li><i class="bi bi-check-circle-fill"></i> Fun & Flexibility</li>
-                            <li><i class="bi bi-check-circle-fill"></i> Friendly Workstations</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="info-wrapper">
-                    <div class="row gy-4">
-                        <div class="col-lg-6">
-                            <div class="profile d-flex align-items-center gap-3">
-                                <img src="{% static 'assets/img/team/saif.jpg' %}" alt="CEO Profile"
-                                     class="profile-image">
-                                <div>
-                                    <h4 class="profile-name">Khandakar Abu Saif</h4>
-                                    <p class="profile-position">CEO &amp; Founder</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-6">
-                            <div class="contact-info d-flex align-items-center gap-2">
-                                <i class="bi bi-telephone-fill"></i>
-                                <div>
-                                    <p class="contact-label">Call us anytime</p>
-                                    <p class="contact-number">+880 1580-905792</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-xl-6" data-aos="fade-up" data-aos-delay="300">
-                <div class="image-wrapper">
-                    <div class="images position-relative" data-aos="zoom-out" data-aos-delay="400">
-                        <img src="{% static 'assets/img/about-5.webp' %}" alt="Business Meeting"
-                             class="img-fluid main-image rounded-4">
-                        <img src="{% static 'assets/img/about-2.webp' %}" alt="Team Discussion"
-                             class="img-fluid small-image rounded-4">
-                    </div>
-                    <div class="experience-badge floating">
-                        <h3>5+ <span>Years</span></h3>
-                        <p>Of experience in business service</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-</section>
+{% include 'home/mmission_vision.html' %}
+{% include 'home/values.html' %}
 {% include 'home/industries.html' %}
 {% include 'home/why_us.html' %}
 {% include "home/tech_stack.html" %}
